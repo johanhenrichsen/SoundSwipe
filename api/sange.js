@@ -83,8 +83,7 @@ function formSang(sang) {
         uri: sang.uri,
         navn: sang.name,
         kunstner: kunstnere.join(", "),
-        billede: billede,
-        popularitet: sang.popularity // 0-100, så man kan se, om Spotify sender tallet
+        billede: billede
     };
 }
 
@@ -127,40 +126,20 @@ export async function GET(request) {
 
     try {
         let token = await hentAppToken();
+        let adresse = "https://api.spotify.com/v1/search?type=track&limit=10" +
+            "&offset=" + offset +
+            "&q=" + encodeURIComponent(soegning);
 
-        // Hent 5 sider (50 sange) og vælg bagefter de 10 mest populære.
-        // Spotify giver hver sang et tal for popularitet fra 0 til 100.
-        let alleSange = [];
-        for (let side = 0; side < 5; side++) {
-            let start = offset * 5 + side * 10;
-            if (start > 990) {
-                break;
-            }
-            let adresse = "https://api.spotify.com/v1/search?type=track&limit=10" +
-                "&offset=" + start +
-                "&q=" + encodeURIComponent(soegning);
-
-            let svar = await fetch(adresse, {
-                headers: { "Authorization": "Bearer " + token }
-            });
-
-            if (svar.ok == false) {
-                if (alleSange.length > 0) {
-                    break; // vi har allerede nogle sange, så dem bruger vi
-                }
-                return Response.json({ fejl: "Spotify fejl " + svar.status }, { status: 502, headers: headers });
-            }
-
-            let data = await svar.json();
-            alleSange = alleSange.concat(data.tracks.items);
-        }
-
-        // Sorter, så de mest populære sange kommer først. Mangler tallet, tæller det som 0.
-        alleSange.sort(function (a, b) {
-            return (b.popularity || 0) - (a.popularity || 0);
+        let svar = await fetch(adresse, {
+            headers: { "Authorization": "Bearer " + token }
         });
 
-        let sange = alleSange.slice(0, 10).map(formSang);
+        if (svar.ok == false) {
+            return Response.json({ fejl: "Spotify fejl " + svar.status }, { status: 502, headers: headers });
+        }
+
+        let data = await svar.json();
+        let sange = data.tracks.items.map(formSang);
         return Response.json({ sange: sange }, { headers: headers });
     } catch (fejl) {
         return Response.json({ fejl: fejl.message }, { status: 500, headers: headers });
