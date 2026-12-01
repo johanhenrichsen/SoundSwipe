@@ -2,3 +2,6 @@
 .env
 .env.*
 .vercel/
+
+# Personlige Claude Code-indstillinger
+.claude/settings.local.json

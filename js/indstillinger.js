@@ -24,6 +24,9 @@ const SPOTIFY_SCOPES = ["user-read-private", "playlist-modify-private", "playlis
 // Lokalt (Live Server) findes API'et ikke, så der bruges det, der ligger på Vercel.
 const SANGE_API = ER_LOKAL ? "https://soundswipe-bice.vercel.app/api/sange" : "/api/sange";
 
+// Vores eget API, der søger efter playlister uden login (se api/playlister.js).
+const PLAYLISTER_API = ER_LOKAL ? "https://soundswipe-bice.vercel.app/api/playlister" : "/api/playlister";
+
 // Sidernes filnavne, så de kun står ét sted.
 const SIDE_FORSIDE = "index.html";
 const SIDE_SWIPE = "swipe.html";

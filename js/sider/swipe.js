@@ -23,6 +23,7 @@ let likedeSange = [];      // sange der er swipet til højre på
 let kortDiv = document.querySelector("#kort");
 let taeller = document.querySelector("#taeller");
 let playlistDiv = document.querySelector("#playlist");
+let anbefalingerDiv = document.querySelector("#anbefalinger");
 let knapNej = document.querySelector("#knap-nej");
 let knapJa = document.querySelector("#knap-ja");
 let knapLogUd = document.querySelector("#logud-knap");
@@ -95,6 +96,70 @@ function visPlaylist() {
     gemKnap.textContent = "Gem på Spotify";
     gemKnap.addEventListener("click", gemPlaylist);
     playlistDiv.appendChild(gemKnap);
+
+    visAnbefalinger();
+}
+
+
+// ---------- Anbefalede playlister ----------
+
+// Finder den kunstner, brugeren har liket flest sange af.
+function yndlingsKunstner() {
+    let antal = {};  // fx { "Taylor Swift": 3, "Drake": 1 }
+    for (let i = 0; i < likedeSange.length; i++) {
+        // "kunstner" kan være flere navne ("A, B"). Vi tæller kun den første.
+        let kunstner = likedeSange[i].kunstner.split(", ")[0];
+        antal[kunstner] = (antal[kunstner] || 0) + 1;
+    }
+
+    let bedste = null;
+    for (let kunstner in antal) {
+        if (bedste == null || antal[kunstner] > antal[bedste]) bedste = kunstner;
+    }
+    return bedste;
+}
+
+// Henter playlister med yndlingskunstneren og viser dem under brugerens playlist.
+async function visAnbefalinger() {
+    let kunstner = yndlingsKunstner();
+    if (kunstner == null) return;  // ingen likede sange -> ingen anbefalinger
+
+    anbefalingerDiv.innerHTML = "<h2></h2><p>Henter...</p>";
+    anbefalingerDiv.querySelector("h2").textContent = "Playlister med " + kunstner;
+
+    try {
+        let playlister = await hentPlaylister(kunstner);
+        anbefalingerDiv.querySelector("p").remove();
+
+        for (let i = 0; i < playlister.length; i++) {
+            anbefalingerDiv.appendChild(lavPlaylistKort(playlister[i]));
+        }
+    } catch (fejl) {
+        anbefalingerDiv.querySelector("p").textContent = "Kunne ikke hente playlister: " + fejl.message;
+    }
+}
+
+// Laver ét kort med billede og navn, som åbner playlisten i Spotify.
+// Navnene skrives med textContent, fordi playlister er lavet af andre brugere
+// og kan indeholde hvad som helst.
+function lavPlaylistKort(playlist) {
+    let kort = document.createElement("a");
+    kort.className = "playlist-kort";
+    kort.href = playlist.link;
+    kort.target = "_blank";
+
+    if (playlist.billede) {
+        let billede = document.createElement("img");
+        billede.src = playlist.billede;
+        billede.alt = "";
+        kort.appendChild(billede);
+    }
+
+    let navn = document.createElement("span");
+    navn.textContent = playlist.navn;
+    kort.appendChild(navn);
+
+    return kort;
 }
 
 async function gemPlaylist() {

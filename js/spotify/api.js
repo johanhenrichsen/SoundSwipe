@@ -19,6 +19,14 @@ async function hentSange(soegning, side) {
     return data.sange;
 }
 
+// Søger efter playlister, fx med navnet på en kunstner. Giver op til 10 tilbage.
+async function hentPlaylister(soegning) {
+    let svar = await fetch(PLAYLISTER_API + "?q=" + encodeURIComponent(soegning));
+    let data = await svar.json();
+    if (!svar.ok) throw new Error(data.fejl || "Kunne ikke hente playlister");
+    return data.playlister;
+}
+
 
 // ---------- Med login ----------
 
