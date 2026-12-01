@@ -1,6 +1,6 @@
 /* =============================================================
-   swipe.css
-   Kun til swipe-siden (swipe.html). Bruger farverne fra faelles.css.
+   css/swipe.css
+   Kun til swipe-siden (html/swipe.html). Bruger farverne fra faelles.css.
    ============================================================= */
 
 
@@ -69,7 +69,7 @@
 }
 
 
-/* ---------- Runde ✖ / ♥ knapper ---------- */
+/* ---------- Runde ✖ / ★ / ♥ knapper ---------- */
 
 .swipe-knap {
   width: 64px;
@@ -87,6 +87,34 @@
 
 #knap-ja {
   background-color: var(--groen);
+}
+
+#knap-super {
+  background-color: var(--blaa);
+}
+
+
+/* ---------- Fortryd og Vis min playlist nu ---------- */
+
+/* Mindre og mere stille end de runde swipe-knapper */
+.ekstra-knap {
+  background-color: var(--kort);
+  color: var(--tekst);
+  border: 2px solid var(--graa-tekst);
+  font-family: inherit;
+  font-weight: normal;
+  padding: 10px 20px;
+  margin: 0 6px;
+}
+
+.ekstra-knap:hover {
+  border-color: var(--pink);
+}
+
+/* Fortryd er grå og kan ikke klikkes, før man har swipet en sang */
+.ekstra-knap:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 
@@ -142,4 +170,75 @@
   height: 56px;
   border-radius: 8px;
   object-fit: cover;
+}
+
+
+
+/* ---------- Genrevalg ---------- */
+
+/* Boksen med genrer: et mørkt kort, ligesom sangkortet */
+#genre-valg {
+  background-color: var(--kort);
+  border-radius: 20px;
+  padding: 20px 15px;
+  margin: 20px auto;
+}
+
+#genre-valg h2 {
+  margin-top: 0;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+/* Genre-knapperne: tre pr. række og høje nok til et billede */
+.genre-knap {
+  display: inline-block;
+  width: 31%;
+  height: 80px;
+  margin: 1%;
+  padding: 5px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-weight: normal;
+  font-size: 15px;
+  color: white;
+  text-shadow: 0 2px 6px black; /* så teksten kan læses oven på et billede */
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.15s;
+}
+
+/* Farven på hver knap står i GENRER i js/sider/swipe.js og vises, indtil billedet er hentet */
+
+/* Knappen bliver lidt større, når musen er over den */
+.genre-knap:hover {
+  transform: scale(1.05);
+}
+
+/* En valgt genre får en grøn kant, så man kan se, hvad man har valgt */
+.genre-knap.valgt {
+  outline: 4px solid var(--groen);
+  outline-offset: -4px;
+}
+
+/* Teksten der viser de valgte genrer */
+#valgte-genrer {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 8px 18px;
+  border: 2px solid var(--pink);
+  border-radius: 500px;
+  background-color: var(--baggrund);
+  color: var(--tekst);
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* Start-knappen fylder hele bredden */
+#start-knap {
+  width: 100%;
+  font-family: inherit;
+  font-weight: normal;
+  font-size: 20px;
+  letter-spacing: 1px;
 }

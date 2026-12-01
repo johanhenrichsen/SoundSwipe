@@ -1,66 +1,95 @@
 // =============================================================
 // js/spotify/login.js
-// Alt om at logge ind og ud med Spotify.
-// Bruges af begge sider. Kræver: js/indstillinger.js
+// Log ind og ud med Spotify. Bruges af begge sider.
+// Kræver: js/spotify/indstillinger.js
 //
-// Sådan virker login (Authorization Code med PKCE):
+// BEMÆRK: Login-delen er Spotifys faste opskrift ("Authorization Code med PKCE").
+// Den bruger ting, som ikke er en del af pensum (fetch, async/await, crypto).
+// Det vigtige er at kunne forklare, HVAD der sker:
 //   1. loginMedSpotify() sender brugeren til Spotifys login-side.
-//   2. Spotify sender brugeren tilbage til vores side med ?code=...
-//   3. hentToken(code) bytter koden til et "token" (adgangsnøgle).
-//   4. Tokenet gemmes i localStorage og bruges til alle kald.
+//   2. Spotify sender brugeren tilbage til vores side med ?code=... i adressen.
+//   3. hentToken(code) bytter koden til et "token" (en adgangsnøgle).
+//   4. Tokenet gemmes i localStorage (browserens hukommelse) og bruges til alle kald.
+//
+// Om fetch, async og await:
+//   fetch(adresse) spørger en anden computer om data over internettet.
+//   Det tager tid, så vi skriver "await" foran: "vent på svaret, før du går videre".
+//   En funktion, der bruger await, skal have "async" foran.
 // =============================================================
 
 
 // ---------- 1. Send brugeren til Spotify ----------
 
 async function loginMedSpotify() {
-    // En tilfældig hemmelighed, som kun vi kender. Spotify får kun et "fingeraftryk" af den.
-    const verifier = tilfaeldigStreng(64);
+    // En tilfældig hemmelighed, som kun vi kender.
+    // Spotify får kun et "fingeraftryk" af den (code_challenge).
+    let verifier = tilfaeldigTekst(64);
     localStorage.setItem("spotify_code_verifier", verifier);
 
-    const params = new URLSearchParams({
-        client_id: SPOTIFY_CLIENT_ID,
-        response_type: "code",
-        redirect_uri: SPOTIFY_REDIRECT_URI,
-        scope: SPOTIFY_SCOPES.join(" "),
-        code_challenge_method: "S256",
-        code_challenge: await lavCodeChallenge(verifier),
-    });
-    window.location.href = "https://accounts.spotify.com/authorize?" + params;
+    let challenge = await lavCodeChallenge(verifier);
+
+    let adresse = "https://accounts.spotify.com/authorize" +
+        "?client_id=" + SPOTIFY_CLIENT_ID +
+        "&response_type=code" +
+        "&redirect_uri=" + encodeURIComponent(SPOTIFY_REDIRECT_URI) +
+        "&scope=" + encodeURIComponent(SPOTIFY_SCOPES) +
+        "&code_challenge_method=S256" +
+        "&code_challenge=" + challenge;
+
+    window.location.href = adresse;
 }
 
-function tilfaeldigStreng(laengde) {
-    const tegn = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    const vaerdier = crypto.getRandomValues(new Uint8Array(laengde));
-    return Array.from(vaerdier, (v) => tegn[v % tegn.length]).join("");
+// Laver en tilfældig tekst med bogstaver og tal.
+// crypto.getRandomValues giver tilfældige tal, som er svære at gætte (bedre end Math.random).
+function tilfaeldigTekst(laengde) {
+    let tegn = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let tilfaeldigeTal = crypto.getRandomValues(new Uint8Array(laengde));
+    let resultat = "";
+    for (let i = 0; i < laengde; i++) {
+        let index = tilfaeldigeTal[i] % tegn.length;
+        resultat = resultat + tegn[index];
+    }
+    return resultat;
 }
 
+// Laver "fingeraftrykket" af hemmeligheden. Spotify kræver præcis denne opskrift
+// (SHA-256 og base64url), så den skal ikke ændres.
 async function lavCodeChallenge(verifier) {
-    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-    return btoa(String.fromCharCode(...new Uint8Array(hash)))
-        .replace(/=/g, "")
-        .replace(/\+/g, "-")
-        .replace(/\//g, "_");
+    let data = new TextEncoder().encode(verifier);
+    let hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+
+    let tekst = "";
+    for (let i = 0; i < hash.length; i++) {
+        tekst = tekst + String.fromCharCode(hash[i]);
+    }
+
+    return btoa(tekst)
+        .replaceAll("=", "")
+        .replaceAll("+", "-")
+        .replaceAll("/", "_");
 }
 
 
 // ---------- 2-3. Byt koden fra Spotify til et token ----------
 
 async function hentToken(code) {
-    const verifier = localStorage.getItem("spotify_code_verifier");
-    const svar = await fetch("https://accounts.spotify.com/api/token", {
+    let verifier = localStorage.getItem("spotify_code_verifier");
+
+    let svar = await fetch("https://accounts.spotify.com/api/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-            client_id: SPOTIFY_CLIENT_ID,
-            grant_type: "authorization_code",
-            code: code,
-            redirect_uri: SPOTIFY_REDIRECT_URI,
-            code_verifier: verifier,
-        }),
+        body: "client_id=" + SPOTIFY_CLIENT_ID +
+            "&grant_type=authorization_code" +
+            "&code=" + encodeURIComponent(code) +
+            "&redirect_uri=" + encodeURIComponent(SPOTIFY_REDIRECT_URI) +
+            "&code_verifier=" + verifier
     });
-    const data = await svar.json();
-    if (!data.access_token) throw new Error(data.error_description || "Kunne ikke hente token");
+    let data = await svar.json();
+
+    if (data.access_token == undefined) {
+        // throw stopper funktionen med en fejlbesked. Den fanges af try/catch i forside.js.
+        throw new Error("Kunne ikke hente token");
+    }
     gemToken(data);
 }
 
@@ -69,35 +98,54 @@ async function hentToken(code) {
 
 function gemToken(data) {
     localStorage.setItem("spotify_access_token", data.access_token);
-    if (data.refresh_token) localStorage.setItem("spotify_refresh_token", data.refresh_token);
-    localStorage.setItem("spotify_token_udloeb", Date.now() + data.expires_in * 1000);
+
+    if (data.refresh_token != undefined) {
+        localStorage.setItem("spotify_refresh_token", data.refresh_token);
+    }
+
+    // Tidspunktet, hvor tokenet udløber (i millisekunder). expires_in er i sekunder.
+    let udloeb = Date.now() + data.expires_in * 1000;
+    localStorage.setItem("spotify_token_udloeb", udloeb);
 }
 
-// Tokenet udløber efter en time. Så beder vi Spotify om et nyt.
+// Tokenet virker kun i en time. Så beder vi Spotify om et nyt.
+// Returnerer true, hvis det lykkedes, ellers false.
 async function fornyToken() {
-    const refresh = localStorage.getItem("spotify_refresh_token");
-    if (!refresh) return false;
-    const svar = await fetch("https://accounts.spotify.com/api/token", {
+    let refresh = localStorage.getItem("spotify_refresh_token");
+    if (refresh == null) {
+        return false;
+    }
+
+    let svar = await fetch("https://accounts.spotify.com/api/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-            client_id: SPOTIFY_CLIENT_ID,
-            grant_type: "refresh_token",
-            refresh_token: refresh,
-        }),
+        body: "client_id=" + SPOTIFY_CLIENT_ID +
+            "&grant_type=refresh_token" +
+            "&refresh_token=" + encodeURIComponent(refresh)
     });
-    const data = await svar.json();
-    if (!data.access_token) return false;
+    let data = await svar.json();
+
+    if (data.access_token == undefined) {
+        return false;
+    }
     gemToken(data);
     return true;
 }
 
-// Giver et gyldigt token, eller null hvis brugeren ikke er logget ind.
+// Returnerer et gyldigt token, eller null hvis brugeren ikke er logget ind.
 async function gyldigToken() {
-    const token = localStorage.getItem("spotify_access_token");
-    const udloeb = Number(localStorage.getItem("spotify_token_udloeb"));
-    if (token && Date.now() < udloeb - 60000) return token;
-    if (await fornyToken()) return localStorage.getItem("spotify_access_token");
+    let token = localStorage.getItem("spotify_access_token");
+    let udloeb = Number(localStorage.getItem("spotify_token_udloeb"));
+
+    // Tokenet er gyldigt, hvis der er mere end ét minut (60000 ms) til det udløber.
+    if (token != null && Date.now() < udloeb - 60000) {
+        return token;
+    }
+
+    let fornyet = await fornyToken();
+    if (fornyet) {
+        return localStorage.getItem("spotify_access_token");
+    }
     return null;
 }
 
@@ -105,19 +153,24 @@ async function gyldigToken() {
 // ---------- Log ud ----------
 
 function logUd() {
-    ["spotify_access_token", "spotify_refresh_token", "spotify_token_udloeb", "spotify_code_verifier"]
-        .forEach((navn) => localStorage.removeItem(navn));
+    localStorage.removeItem("spotify_access_token");
+    localStorage.removeItem("spotify_refresh_token");
+    localStorage.removeItem("spotify_token_udloeb");
+    localStorage.removeItem("spotify_code_verifier");
     window.location.href = SIDE_FORSIDE;
 }
 
 
-// ---------- Hjælper: rigtig adresse ----------
+// ---------- Sørg for at være på den rigtige adresse ----------
 
-// Login-data gemmes pr. adresse. Åbnes siden via "localhost" eller en anden port,
-// sendes man til den registrerede adresse. Returnerer true, hvis vi sendte videre.
+// Login-data gemmes pr. adresse. Åbnes siden fx via "localhost" i stedet for
+// "127.0.0.1", sendes man videre til den adresse, Spotify kender.
+// Returnerer true, hvis vi sendte brugeren videre.
 function sendTilRigtigAdresse() {
-    const rigtigOrigin = new URL(SPOTIFY_REDIRECT_URI).origin;
-    if (window.location.origin === rigtigOrigin) return false;
-    window.location.replace(rigtigOrigin + window.location.pathname + window.location.search);
+    let rigtigAdresse = new URL(SPOTIFY_REDIRECT_URI).origin;
+    if (window.location.origin == rigtigAdresse) {
+        return false;
+    }
+    window.location.replace(rigtigAdresse + window.location.pathname + window.location.search);
     return true;
 }

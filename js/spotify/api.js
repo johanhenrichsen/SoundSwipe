@@ -1,63 +1,82 @@
 // =============================================================
 // js/spotify/api.js
 // Henter og gemmer data hos Spotify.
-// Kræver: js/indstillinger.js, js/spotify/login.js
+// Kræver: js/spotify/indstillinger.js, js/spotify/login.js
 //
 // To slags kald:
-//   - UDEN login: hentSange() går gennem vores eget API (api/sange.js).
-//   - MED login:  alt der rører brugerens egen konto, fx at gemme en playlist.
+//   - UDEN login: hentSange() og hentPlaylister() spørger vores egne API'er
+//     på Vercel (api/sange.js og api/playlister.js).
+//   - MED login:  gemPlaylistPaaSpotify() gemmer på brugerens egen konto.
+//
+// Svarene kommer som JSON (kapitel 27). svar.json() laver JSON-teksten
+// om til JavaScript-data, ligesom JSON.parse.
 // =============================================================
 
 
 // ---------- Uden login ----------
 
-// Henter 10 sange. "side" 0 = de første 10, side 1 = de næste 10 osv.
+// Henter 10 sange. side 0 = de første 10, side 1 = de næste 10 osv.
 async function hentSange(soegning, side) {
-    let svar = await fetch(SANGE_API + "?q=" + encodeURIComponent(soegning) + "&offset=" + side * 10);
+    let adresse = SANGE_API + "?q=" + encodeURIComponent(soegning) + "&offset=" + side * 10;
+    let svar = await fetch(adresse);
     let data = await svar.json();
-    if (!svar.ok) throw new Error(data.fejl || "Kunne ikke hente sange");
-    return data.sange;
+
+    if (svar.ok == false) {
+        throw new Error("Kunne ikke hente sange");
+    }
+    return data.sange;   // et array af sang-objekter: { id, uri, navn, kunstner, billede }
 }
 
 // Søger efter playlister, fx med navnet på en kunstner. Giver op til 10 tilbage.
 async function hentPlaylister(soegning) {
-    let svar = await fetch(PLAYLISTER_API + "?q=" + encodeURIComponent(soegning));
+    let adresse = PLAYLISTER_API + "?q=" + encodeURIComponent(soegning);
+    let svar = await fetch(adresse);
     let data = await svar.json();
-    if (!svar.ok) throw new Error(data.fejl || "Kunne ikke hente playlister");
-    return data.playlister;
+
+    if (svar.ok == false) {
+        throw new Error("Kunne ikke hente playlister");
+    }
+    return data.playlister;   // et array af playlist-objekter: { id, navn, billede, link }
 }
 
 
 // ---------- Med login ----------
 
-// Fælles funktion til kald på brugerens konto.
-// "sti" er fx "/me/playlists". "data" sendes med, hvis vi gemmer noget (POST).
-async function spotifyKald(sti, data) {
+// Sender data til brugerens Spotify-konto og returnerer Spotifys svar.
+// sti er fx "/me/playlists". data er et objekt, som sendes med som JSON.
+async function sendTilSpotify(sti, data) {
     let token = await gyldigToken();
-    if (!token) throw new Error("Ikke logget ind");
-
-    let indstillinger = { headers: { Authorization: "Bearer " + token } };
-    if (data) {
-        indstillinger.method = "POST";
-        indstillinger.headers["Content-Type"] = "application/json";
-        indstillinger.body = JSON.stringify(data);
+    if (token == null) {
+        throw new Error("Ikke logget ind");
     }
 
-    let svar = await fetch("https://api.spotify.com/v1" + sti, indstillinger);
-    if (!svar.ok) throw new Error("Spotify fejl " + svar.status);
-    return svar.json();
-}
-
-// Opretter en playlist på brugerens konto og lægger sangene i. Giver playlisten tilbage.
-async function gemPlaylistPaaSpotify(navn, sange) {
-    let playlist = await spotifyKald("/me/playlists", {
-        name: navn,
-        public: false,
-        description: "Lavet med SoundSwipe",
+    let svar = await fetch("https://api.spotify.com/v1" + sti, {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
     });
 
-    let uris = sange.map((sang) => sang.uri);
-    await spotifyKald("/playlists/" + playlist.id + "/items", { uris: uris });
+    if (svar.ok == false) {
+        throw new Error("Spotify fejl " + svar.status);
+    }
+    return await svar.json();
+}
+
+// Opretter en playlist på brugerens konto og lægger sangene i.
+// Returnerer playlisten (et objekt fra Spotify).
+async function gemPlaylistPaaSpotify(navn, sange) {
+    let playlist = await sendTilSpotify("/me/playlists", {
+        name: navn,
+        public: false,
+        description: "Lavet med SoundSwipe"
+    });
+
+    // Spotify skal kun bruge sangenes uri, fx "spotify:track:123".
+    let uris = sange.map(sang => sang.uri);
+    await sendTilSpotify("/playlists/" + playlist.id + "/items", { uris: uris });
 
     return playlist;
 }

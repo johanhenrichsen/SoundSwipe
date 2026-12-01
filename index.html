@@ -2,24 +2,23 @@
 <html lang="da">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SoundSwipe</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/faelles.css">
-    <link rel="stylesheet" href="css/forside.css">
 </head>
 <body>
-    <!-- Forside: kun login -->
-    <h1>Sound<span class="rod">Swipe</span></h1>
-    <p class="intro">SoundSwipe er en musiksmagsberegner i Tinder-format. Swipe til højre eller venstre på sange, og få din helt egen playlist til sidst. Klik ind på en genre for at se lignende sange, og match med andre brugere med samme musiksmag, så I kan snakke sammen og dele jeres favoritter. Find din musikidentitet – ét swipe ad gangen!</p>
+    <!--
+        index.html (i roden)
+        Denne fil viser ikke noget selv. Den sender bare videre til forsiden i html/.
 
-    <!-- Start-knappen sættes ind her af js/sider/forside.js -->
-    <div id="start-boks"></div>
+        Den SKAL ligge her, fordi:
+          - Vercel åbner index.html, når man går ind på soundswipe-bice.vercel.app
+          - Spotify sender brugeren tilbage til roden efter login (Redirect URI)
 
-    <script src="js/indstillinger.js"></script>
-    <script src="js/spotify/login.js"></script>
-    <script src="js/sider/forside.js"></script>
+        window.location.search er alt efter "?" i adressen, fx ?code=... fra Spotify.
+        Det tager vi med, så forsiden kan gøre login færdigt.
+    -->
+    <script>
+        window.location.replace("html/forside.html" + window.location.search);
+    </script>
+    <a href="html/forside.html">Gå til SoundSwipe</a>
 </body>
 </html>

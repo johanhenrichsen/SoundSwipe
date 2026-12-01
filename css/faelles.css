@@ -1,5 +1,5 @@
 /* =============================================================
-   faelles.css
+   css/faelles.css
    Design som begge sider deler: farver, skrift og knapper.
    ============================================================= */
 
@@ -11,6 +11,7 @@
   --graa-tekst: #b3b3b3;
   --pink: #ff4f7b;
   --groen: #1ed760;
+  --blaa: #3d8bff;
 }
 
 body {
