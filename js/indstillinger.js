@@ -1,5 +1,5 @@
 // =============================================================
-// indstillinger.js
+// js/indstillinger.js
 // Faste værdier, som resten af koden bruger. Ret dem kun her.
 // =============================================================
 

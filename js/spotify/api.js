@@ -1,7 +1,7 @@
 // =============================================================
-// spotify-api.js
+// js/spotify/api.js
 // Henter og gemmer data hos Spotify.
-// Kræver: indstillinger.js, spotify-login.js
+// Kræver: js/indstillinger.js, js/spotify/login.js
 //
 // To slags kald:
 //   - UDEN login: hentSange() går gennem vores eget API (api/sange.js).

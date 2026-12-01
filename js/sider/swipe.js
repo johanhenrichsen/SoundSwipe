@@ -1,7 +1,7 @@
 // =============================================================
-// swipe.js
+// js/sider/swipe.js
 // Logik til swipe-siden (swipe.html): vis sange, swipe og lav playlist.
-// Kræver: indstillinger.js, spotify-login.js, spotify-api.js
+// Kræver: js/indstillinger.js, js/spotify/login.js, js/spotify/api.js
 //
 // Swipe virker UDEN login. Login sker først, når man vil gemme
 // playlisten på sin egen Spotify-konto.

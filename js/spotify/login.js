@@ -1,7 +1,7 @@
 // =============================================================
-// spotify-login.js
+// js/spotify/login.js
 // Alt om at logge ind og ud med Spotify.
-// Bruges af begge sider. Kræver: indstillinger.js
+// Bruges af begge sider. Kræver: js/indstillinger.js
 //
 // Sådan virker login (Authorization Code med PKCE):
 //   1. loginMedSpotify() sender brugeren til Spotifys login-side.
