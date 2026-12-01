@@ -1,0 +1,4 @@
+# Hemmeligheder (fx client secret) og Vercels lokale filer - må ALDRIG i git
+.env
+.env.*
+.vercel/
