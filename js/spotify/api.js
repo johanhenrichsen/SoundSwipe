@@ -22,7 +22,8 @@ async function hentSange(soegning, side) {
     let data = await svar.json();
 
     if (svar.ok == false) {
-        throw new Error("Kunne ikke hente sange");
+        // Serveren sender en forklaring med i data.fejl, fx at Spotify har for mange kald.
+        throw new Error(data.fejl);
     }
     return data.sange;   // et array af sang-objekter: { id, uri, navn, kunstner, billede }
 }
@@ -34,7 +35,7 @@ async function hentPlaylister(soegning) {
     let data = await svar.json();
 
     if (svar.ok == false) {
-        throw new Error("Kunne ikke hente playlister");
+        throw new Error(data.fejl);
     }
     return data.playlister;   // et array af playlist-objekter: { id, navn, billede, link }
 }

@@ -2,7 +2,7 @@
 // js/sider/swipe.js
 // Logik til swipe-siden (swipe.html): vælg genrer, swipe sange,
 // vis playlisten og anbefal andre playlister.
-// Kræver: js/indstillinger.js, js/spotify/login.js, js/spotify/api.js
+// Kræver: js/spotify/indstillinger.js, js/spotify/login.js, js/spotify/api.js
 //
 // Swipe virker UDEN login. Login sker først, når man vil gemme
 // playlisten på sin egen Spotify-konto.
@@ -11,31 +11,32 @@
 
 // ---------- Data ----------
 
-// Alle genrer på siden (et array af objekter, kapitel 15).
-//   navn:      teksten på knappen
+// Alle genrer, man kan vælge imellem (et array af objekter, kapitel 15).
+//   navn:      den danske tekst på knappen
+//   genre:     et kort id til knappen og listen over valgte genrer
 //   kunstnere: kendte kunstnere i genren. Sangene hentes fra dem, så man får kendte sange.
 //              Et albumcover fra den FØRSTE kunstner bliver knappens billede.
 //   farve:     knappens farve, indtil billedet er hentet
-// Vil I have en ny genre eller en anden kunstner, skal I bare rette her.
-const GENRER = [
-    { navn: "Pop",         kunstnere: ["Taylor Swift", "Dua Lipa", "Sabrina Carpenter", "The Weeknd"],        farve: "#ff4f7b" },
-    { navn: "Rock",        kunstnere: ["Foo Fighters", "Queen", "Nirvana", "The Killers"],                     farve: "#3d8bff" },
-    { navn: "Hiphop",      kunstnere: ["Kendrick Lamar", "Drake", "Travis Scott", "Eminem"],                   farve: "#1ed760" },
-    { navn: "Elektronisk", kunstnere: ["Avicii", "Calvin Harris", "David Guetta", "Daft Punk"],                farve: "#8b5cf6" },
-    { navn: "Jazz",        kunstnere: ["Nat King Cole", "Laufey", "Frank Sinatra", "Norah Jones"],             farve: "#f59e0b" },
-    { navn: "Klassisk",    kunstnere: ["Ludovico Einaudi", "Hans Zimmer", "Max Richter", "Yiruma"],            farve: "#64748b" },
-    { navn: "Metal",       kunstnere: ["Metallica", "Iron Maiden", "Slipknot", "System Of A Down"],            farve: "#444444" },
-    { navn: "Country",     kunstnere: ["Morgan Wallen", "Zach Bryan", "Luke Combs", "Dolly Parton"],           farve: "#b45309" },
-    { navn: "Indie",       kunstnere: ["Arctic Monkeys", "The Marías", "Tame Impala", "Mac DeMarco"],          farve: "#14b8a6" },
-    { navn: "Reggae",      kunstnere: ["Bob Marley", "Sean Paul", "Shaggy", "UB40"],                           farve: "#16a34a" },
-    { navn: "Soul",        kunstnere: ["Amy Winehouse", "Olivia Dean", "Marvin Gaye", "Aretha Franklin"],      farve: "#be185d" },
-    { navn: "Punk",        kunstnere: ["Green Day", "blink-182", "The Offspring", "Ramones"],                  farve: "#dc2626" }
+//   billede:   fyldes ud, når billedet er hentet
+let genrer = [
+    { navn: "Pop",         genre: "pop",        kunstnere: ["Taylor Swift", "Dua Lipa", "Sabrina Carpenter", "The Weeknd"],   farve: "#ec4899", billede: null },
+    { navn: "Rock",        genre: "rock",       kunstnere: ["Foo Fighters", "Queen", "Nirvana", "The Killers"],                farve: "#3d8bff", billede: null },
+    { navn: "Hiphop",      genre: "hip-hop",    kunstnere: ["Kendrick Lamar", "Drake", "Travis Scott", "Eminem"],              farve: "#1ed760", billede: null },
+    { navn: "Elektronisk", genre: "electronic", kunstnere: ["Avicii", "Calvin Harris", "David Guetta", "Daft Punk"],           farve: "#8b5cf6", billede: null },
+    { navn: "Jazz",        genre: "jazz",       kunstnere: ["Nat King Cole", "Laufey", "Frank Sinatra", "Norah Jones"],        farve: "#f59e0b", billede: null },
+    { navn: "Klassisk",    genre: "classical",  kunstnere: ["Ludovico Einaudi", "Hans Zimmer", "Max Richter", "Yiruma"],       farve: "#64748b", billede: null },
+    { navn: "Metal",       genre: "metal",      kunstnere: ["Metallica", "Iron Maiden", "Slipknot", "System Of A Down"],       farve: "#444444", billede: null },
+    { navn: "Country",     genre: "country",    kunstnere: ["Morgan Wallen", "Zach Bryan", "Luke Combs", "Dolly Parton"],      farve: "#b45309", billede: null },
+    { navn: "Indie",       genre: "indie",      kunstnere: ["Arctic Monkeys", "The Marías", "Tame Impala", "Mac DeMarco"],     farve: "#14b8a6", billede: null },
+    { navn: "Reggae",      genre: "reggae",     kunstnere: ["Bob Marley", "Sean Paul", "Shaggy", "UB40"],                      farve: "#16a34a", billede: null },
+    { navn: "Soul",        genre: "soul",       kunstnere: ["Amy Winehouse", "Olivia Dean", "Marvin Gaye", "Aretha Franklin"], farve: "#be185d", billede: null },
+    { navn: "Punk",        genre: "punk",       kunstnere: ["Green Day", "blink-182", "The Offspring", "Ramones"],             farve: "#dc2626", billede: null }
 ];
 
 // Hvor mange sange vi tager fra hver kunstner. 4 kunstnere x 3 sange = 12 sange pr. genre.
-const SANGE_PR_KUNSTNER = 3;
+let SANGE_PR_KUNSTNER = 3;
 
-let valgteGenrer = [];      // de genre-objekter fra GENRER, som brugeren har valgt
+let valgteGenrer = [];      // id'erne på de genrer, brugeren har valgt, fx ["pop", "rock"]
 
 let sange = [];             // sangene vi swiper på (array af sang-objekter)
 let nuvaerendeIndex = 0;    // hvilken sang vi er nået til
@@ -62,6 +63,29 @@ let valgteGenrerTekst = document.querySelector("#valgte-genrer");
 let startKnap = document.querySelector("#start-knap");
 
 
+// ---------- Hjælpefunktioner ----------
+
+// Gør en tekst sikker at sætte ind med innerHTML. Navne på sange og playlister kommer fra
+// andre, og de kan indeholde HTML-kode. Vi bytter tegnene < > & og ' ud med tegn, som
+// browseren bare viser som tekst. split og join står i kapitel 16.
+function goerSikker(tekst) {
+    let ren = tekst.split("&").join("&amp;");
+    ren = ren.split("<").join("&lt;");
+    ren = ren.split(">").join("&gt;");
+    ren = ren.split("'").join("&#39;");
+    return ren;
+}
+
+// Giver en kopi af et array uden det sidste element.
+function fjernSidste(liste) {
+    let ny = [];
+    for (let i = 0; i < liste.length - 1; i++) {
+        ny.push(liste[i]);
+    }
+    return ny;
+}
+
+
 // ---------- Vis eller skjul swipe-knapperne ----------
 
 function visSwipeKnapper(synlige) {
@@ -79,27 +103,58 @@ function visSwipeKnapper(synlige) {
 
 // ---------- Genrevalg ----------
 
-// Laver en knap til én genre og sætter den ind på siden.
-// Første klik vælger genren, næste klik fjerner den igen.
-function lavGenreKnap(genreObjekt) {
-    let knap = document.createElement("button");
-    knap.innerText = genreObjekt.navn;
-    knap.classList.add("genre-knap");
-    knap.style.backgroundColor = genreObjekt.farve;
+// Tegner alle genre-knapperne forfra. Valgte genrer får klassen "valgt",
+// og farven og albumcoveret sættes som baggrund.
+function visGenreKnapper() {
+    let tekst = "";
 
-    knap.addEventListener("click", function () {
-        if (valgteGenrer.includes(genreObjekt)) {
-            valgteGenrer = valgteGenrer.filter(g => g != genreObjekt);
-            knap.classList.remove("valgt");
-        } else {
-            valgteGenrer.push(genreObjekt);
-            knap.classList.add("valgt");
+    for (let i = 0; i < genrer.length; i++) {
+        let g = genrer[i];
+
+        let klasse = "genre-knap";
+        if (valgteGenrer.includes(g.genre)) {
+            klasse = "genre-knap valgt";
         }
-        visValgteGenrer();
-    });
 
-    genreKnapperDiv.appendChild(knap);
-    visGenreBillede(knap, "artist:" + genreObjekt.kunstnere[0]);
+        let stil = "background-color: " + g.farve + ";";
+        if (g.billede != null) {
+            stil = stil + " background-image: url(" + g.billede + ");";
+        }
+
+        tekst = tekst + "<button id='genre-" + g.genre + "' class='" + klasse + "' style='" + stil + "'>" + g.navn + "</button>";
+    }
+
+    genreKnapperDiv.innerHTML = tekst;
+
+    // Knapperne er nye, så de skal have deres klik igen.
+    for (let i = 0; i < genrer.length; i++) {
+        lavGenreKlik(genrer[i].genre);
+    }
+}
+
+// Gør knappen til én genre klar til at blive klikket på.
+function lavGenreKlik(genre) {
+    let knap = document.querySelector("#genre-" + genre);
+    knap.addEventListener("click", function () {
+        skiftGenre(genre);
+    });
+}
+
+// Første klik vælger genren, næste klik fjerner den igen.
+function skiftGenre(genre) {
+    if (valgteGenrer.includes(genre)) {
+        let nyeGenrer = [];
+        for (let i = 0; i < valgteGenrer.length; i++) {
+            if (valgteGenrer[i] != genre) {
+                nyeGenrer.push(valgteGenrer[i]);
+            }
+        }
+        valgteGenrer = nyeGenrer;
+    } else {
+        valgteGenrer.push(genre);
+    }
+    visGenreKnapper();
+    visValgteGenrer();
 }
 
 // Viser hvilke genrer, der er valgt lige nu.
@@ -107,19 +162,29 @@ function visValgteGenrer() {
     if (valgteGenrer.length == 0) {
         valgteGenrerTekst.innerText = "Ingen genrer valgt";
     } else {
-        let navne = valgteGenrer.map(g => g.navn);
+        // Vis de danske navne på de valgte genrer.
+        let navne = [];
+        for (let i = 0; i < genrer.length; i++) {
+            if (valgteGenrer.includes(genrer[i].genre)) {
+                navne.push(genrer[i].navn);
+            }
+        }
         valgteGenrerTekst.innerText = "Valgt: " + navne.join(", ");
     }
 }
 
-// Henter sange fra en søgning (fx en kunstner) og bruger det første albumcover
-// som baggrund på knappen. Går det galt, beholder knappen bare sin farve.
-async function visGenreBillede(knap, soegning) {
+// Henter en sang af genrens første kunstner og gemmer det første albumcover i genre-objektet.
+// Billedet sættes kun på den ene knap, så de andre knapper ikke tegnes forfra,
+// mens brugeren trykker på dem. Går det galt, beholder knappen bare sin farve.
+async function visGenreBillede(genreObjekt) {
     try {
-        let fundneSange = await hentSange(soegning, 0);
+        let fundneSange = await hentSange("artist:" + genreObjekt.kunstnere[0], 0);
 
         if (fundneSange.length > 0 && fundneSange[0].billede != null) {
-            knap.style.backgroundImage = "url('" + fundneSange[0].billede + "')";
+            genreObjekt.billede = fundneSange[0].billede;
+
+            let knap = document.querySelector("#genre-" + genreObjekt.genre);
+            knap.style.backgroundImage = "url(" + genreObjekt.billede + ")";
         }
     } catch (fejl) {
         // Intet billede - knappen beholder sin farve.
@@ -150,32 +215,39 @@ async function startMedGenrer() {
 
 // ---------- Hent og vis sange ----------
 
-// Henter 10 sange for hver valgt genre og samler dem i arrayet sange.
+// Henter sange til alle valgte genrer og samler dem i arrayet sange.
 // Vi søger efter kendte kunstnere i stedet for "genre:", fordi Spotifys
 // genre-søgning ofte giver ukendte sange.
 async function hentAlleSange() {
-    for (let i = 0; i < valgteGenrer.length; i++) {
-        let kunstnere = valgteGenrer[i].kunstnere;
-
-        // Først henter vi sangene fra hver kunstner i genren.
-        // Det bliver et array af arrays: én liste med sange pr. kunstner.
-        let sangePrKunstner = [];
-        for (let k = 0; k < kunstnere.length; k++) {
-            try {
-                let kunstnerSange = await hentSange("artist:" + kunstnere[k], 0);
-                sangePrKunstner.push(kunstnerSange);
-            } catch (fejl) {
-                // Går én kunstner galt, springer vi bare den over.
-            }
+    for (let i = 0; i < genrer.length; i++) {
+        if (valgteGenrer.includes(genrer[i].genre)) {
+            await hentSangeTilGenre(genrer[i]);
         }
+    }
+}
 
-        // Så blander vi dem: 1. sang fra hver kunstner, så 2. sang fra hver kunstner osv.
-        // Ellers ville man swipe 3 sange i træk fra den samme kunstner.
-        for (let nr = 0; nr < SANGE_PR_KUNSTNER; nr++) {
-            for (let k = 0; k < sangePrKunstner.length; k++) {
-                if (nr < sangePrKunstner[k].length) {
-                    sange.push(sangePrKunstner[k][nr]);
-                }
+// Henter sange fra hver kunstner i én genre og lægger dem i arrayet sange.
+async function hentSangeTilGenre(genreObjekt) {
+    let kunstnere = genreObjekt.kunstnere;
+
+    // Først henter vi sangene fra hver kunstner.
+    // Det bliver et array af arrays: én liste med sange pr. kunstner.
+    let sangePrKunstner = [];
+    for (let k = 0; k < kunstnere.length; k++) {
+        try {
+            let kunstnerSange = await hentSange("artist:" + kunstnere[k], 0);
+            sangePrKunstner.push(kunstnerSange);
+        } catch (fejl) {
+            // Går én kunstner galt, springer vi bare den over.
+        }
+    }
+
+    // Så blander vi dem: 1. sang fra hver kunstner, så 2. sang fra hver kunstner osv.
+    // Ellers ville man swipe 3 sange i træk fra den samme kunstner.
+    for (let nr = 0; nr < SANGE_PR_KUNSTNER; nr++) {
+        for (let k = 0; k < sangePrKunstner.length; k++) {
+            if (nr < sangePrKunstner[k].length) {
+                sange.push(sangePrKunstner[k][nr]);
             }
         }
     }
@@ -199,7 +271,7 @@ function visSang() {
     let afspiller = "<iframe src='https://open.spotify.com/embed/track/" + sang.id + "' width='100%' height='80'></iframe>";
 
     kortDiv.style.transform = "";
-    kortDiv.innerHTML = billede + "<h2>" + sang.navn + "</h2>" + "<p>" + sang.kunstner + "</p>" + afspiller;
+    kortDiv.innerHTML = billede + "<h2>" + goerSikker(sang.navn) + "</h2>" + "<p>" + goerSikker(sang.kunstner) + "</p>" + afspiller;
     taeller.innerText = "Sang " + (nuvaerendeIndex + 1) + " af " + sange.length;
 
     // "Fortryd" kan kun bruges, når der er swipet mindst én sang.
@@ -246,14 +318,14 @@ function fortrydSwipe() {
         return;
     }
 
-    // pop() fjerner det sidste element i et array og giver det tilbage.
-    let sidsteValg = historik.pop();
+    let sidsteValg = historik[historik.length - 1];
+    historik = fjernSidste(historik);
 
     // Den fortrudte sang ligger altid sidst i den liste, den blev lagt i.
     if (sidsteValg == "ja") {
-        likedeSange.pop();
+        likedeSange = fjernSidste(likedeSange);
     } else if (sidsteValg == "super") {
-        superlikedeSange.pop();
+        superlikedeSange = fjernSidste(superlikedeSange);
     }
 
     nuvaerendeIndex = nuvaerendeIndex - 1;
@@ -265,7 +337,14 @@ function fortrydSwipe() {
 
 // Samler playlisten i den rigtige rækkefølge: først superlikes, så almindelige likes.
 function lavPlaylist() {
-    return superlikedeSange.concat(likedeSange);
+    let ordnetPlaylist = [];
+    for (let i = 0; i < superlikedeSange.length; i++) {
+        ordnetPlaylist.push(superlikedeSange[i]);
+    }
+    for (let i = 0; i < likedeSange.length; i++) {
+        ordnetPlaylist.push(likedeSange[i]);
+    }
+    return ordnetPlaylist;
 }
 
 function visPlaylist() {
@@ -273,27 +352,26 @@ function visPlaylist() {
     taeller.innerText = "";
     visSwipeKnapper(false);
 
-    playlistDiv.innerHTML = "<h2>Din playlist</h2>";
+    let tekst = "<h2>Din playlist</h2>";
 
     if (lavPlaylist().length == 0) {
-        playlistDiv.innerHTML = playlistDiv.innerHTML + "<p>Du likede ingen sange.</p>";
+        playlistDiv.innerHTML = tekst + "<p>Du likede ingen sange.</p>";
         return;
     }
 
     // Superlikes vises først og får en stjerne.
     for (let i = 0; i < superlikedeSange.length; i++) {
         let sang = superlikedeSange[i];
-        playlistDiv.innerHTML = playlistDiv.innerHTML + "<p>★ " + sang.navn + " – " + sang.kunstner + "</p>";
+        tekst = tekst + "<p>★ " + goerSikker(sang.navn) + " – " + goerSikker(sang.kunstner) + "</p>";
     }
     for (let i = 0; i < likedeSange.length; i++) {
         let sang = likedeSange[i];
-        playlistDiv.innerHTML = playlistDiv.innerHTML + "<p>" + sang.navn + " – " + sang.kunstner + "</p>";
+        tekst = tekst + "<p>" + goerSikker(sang.navn) + " – " + goerSikker(sang.kunstner) + "</p>";
     }
 
-    let gemKnap = document.createElement("button");
-    gemKnap.innerText = "Gem på Spotify";
-    gemKnap.addEventListener("click", gemPlaylist);
-    playlistDiv.appendChild(gemKnap);
+    tekst = tekst + "<button id='gem-knap'>Gem på Spotify</button>";
+    playlistDiv.innerHTML = tekst;
+    document.querySelector("#gem-knap").addEventListener("click", gemPlaylist);
 
     visAnbefalinger();
 }
@@ -305,7 +383,9 @@ async function gemPlaylist() {
     // og kom tilbage hertil bagefter (se startSwipe nederst).
     let token = await gyldigToken();
     if (token == null) {
-        localStorage.setItem("ventende_playlist", JSON.stringify(playlist));
+        // Gem superlikes og likes hver for sig, så stjernerne ikke forsvinder efter login.
+        let ventende = { superlikes: superlikedeSange, likes: likedeSange };
+        localStorage.setItem("ventende_playlist", JSON.stringify(ventende));
         loginMedSpotify();
         return;
     }
@@ -340,10 +420,17 @@ function yndlingsKunstner() {
     for (let i = 0; i < liste.length; i++) {
         // "kunstner" kan være flere navne ("A, B"). Vi tæller kun den første.
         let kunstner = liste[i].kunstner.split(", ")[0];
-        let fundet = optaelling.filter(o => o.kunstner == kunstner);
 
-        if (fundet.length > 0) {
-            fundet[0].antal = fundet[0].antal + 1;
+        // Findes kunstneren allerede i optællingen?
+        let fundet = null;
+        for (let j = 0; j < optaelling.length; j++) {
+            if (optaelling[j].kunstner == kunstner) {
+                fundet = optaelling[j];
+            }
+        }
+
+        if (fundet != null) {
+            fundet.antal = fundet.antal + 1;
         } else {
             optaelling.push({ kunstner: kunstner, antal: 1 });
         }
@@ -370,48 +457,35 @@ async function visAnbefalinger() {
         return;
     }
 
-    let overskrift = document.createElement("h2");
-    overskrift.innerText = "Playlister med " + kunstner;
-    let status = document.createElement("p");
-    status.innerText = "Henter...";
-
-    anbefalingerDiv.innerHTML = "";
-    anbefalingerDiv.appendChild(overskrift);
-    anbefalingerDiv.appendChild(status);
+    let overskrift = "<h2>Playlister med " + goerSikker(kunstner) + "</h2>";
+    anbefalingerDiv.innerHTML = overskrift + "<p>Henter...</p>";
 
     try {
         let playlister = await hentPlaylister(kunstner);
-        status.remove();
 
+        let tekst = overskrift;
         for (let i = 0; i < playlister.length; i++) {
-            anbefalingerDiv.appendChild(lavPlaylistKort(playlister[i]));
+            tekst = tekst + lavPlaylistKort(playlister[i]);
         }
+        anbefalingerDiv.innerHTML = tekst;
     } catch (fejl) {
-        status.innerText = "Kunne ikke hente playlister: " + fejl.message;
+        anbefalingerDiv.innerHTML = overskrift + "<p>Kunne ikke hente playlister: " + fejl.message + "</p>";
     }
 }
 
-// Laver ét kort med billede og navn, som åbner playlisten i Spotify.
-// Navnet sættes med innerText, fordi playlister er lavet af andre brugere,
+// Laver HTML til ét kort med billede og navn, som åbner playlisten i Spotify.
+// Navnet går gennem goerSikker, fordi playlister er lavet af andre brugere,
 // og navnet derfor kan indeholde hvad som helst - også HTML-kode.
 function lavPlaylistKort(playlist) {
-    let kort = document.createElement("a");
-    kort.className = "playlist-kort";
-    kort.href = playlist.link;
-    kort.target = "_blank";
-
+    let billede = "";
     if (playlist.billede != null) {
-        let billede = document.createElement("img");
-        billede.src = playlist.billede;
-        billede.alt = "";
-        kort.appendChild(billede);
+        billede = "<img src='" + playlist.billede + "' alt=''>";
     }
 
-    let navn = document.createElement("span");
-    navn.innerText = playlist.navn;
-    kort.appendChild(navn);
-
-    return kort;
+    return "<a class='playlist-kort' href='" + playlist.link + "' target='_blank'>" +
+        billede +
+        "<span>" + goerSikker(playlist.navn) + "</span>" +
+        "</a>";
 }
 
 
@@ -461,9 +535,10 @@ knapFortryd.addEventListener("click", fortrydSwipe);
 knapVisPlaylist.addEventListener("click", visPlaylist);   // stop med at swipe og se playlisten med det samme
 startKnap.addEventListener("click", startMedGenrer);
 
-// Lav en knap for hver genre i GENRER. Hver knap henter selv sit billede fra Spotify.
-for (let i = 0; i < GENRER.length; i++) {
-    lavGenreKnap(GENRER[i]);
+// Tegn genre-knapperne og hent et albumcover til hver af dem.
+visGenreKnapper();
+for (let i = 0; i < genrer.length; i++) {
+    visGenreBillede(genrer[i]);
 }
 
 
@@ -493,8 +568,10 @@ async function startSwipe() {
     if (ventende != null && loggetInd) {
         localStorage.removeItem("ventende_playlist");
         genreValgDiv.hidden = true;
-        // Den gemte playlist har allerede superlikes først, så den kan bruges direkte.
-        likedeSange = JSON.parse(ventende);
+        // JSON.parse laver teksten om til objektet igen, og de to arrays lægges tilbage hver for sig.
+        let gemt = JSON.parse(ventende);
+        superlikedeSange = gemt.superlikes;
+        likedeSange = gemt.likes;
         await gemPlaylist();
     }
 }

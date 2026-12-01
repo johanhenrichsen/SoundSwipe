@@ -86,7 +86,10 @@ export async function GET(request) {
     let afsender = request.headers.get("origin");
 
     let headers = {
-        "Cache-Control": "s-maxage=300",   // Vercel husker svaret i 5 minutter
+        // Vercel husker svaret i et døgn (86400 sekunder), så samme søgning ikke rammer Spotify igen.
+        // stale-while-revalidate: Vercel må vise et gammelt svar i op til en uge, mens det henter et nyt.
+        // Det sparer mange kald, fordi siden altid henter de samme kunstnere.
+        "Cache-Control": "s-maxage=86400, stale-while-revalidate=604800",
         "Vary": "Origin"
     };
     if (TILLADTE_ADRESSER.includes(afsender)) {
@@ -114,6 +117,15 @@ export async function GET(request) {
         });
 
         if (svar.ok == false) {
+            // Fejl må ikke huskes af Vercel, ellers bliver fejlen ved med at blive vist.
+            headers["Cache-Control"] = "no-store";
+
+            // 429 betyder, at Spotify synes, vi har spurgt for mange gange.
+            // Spotify fortæller i "Retry-After", hvor mange sekunder vi skal vente.
+            if (svar.status == 429) {
+                let vent = svar.headers.get("retry-after");
+                return Response.json({ fejl: "Spotify har for mange kald lige nu. Prøv igen om " + vent + " sekunder." }, { status: 429, headers: headers });
+            }
             return Response.json({ fejl: "Spotify fejl " + svar.status }, { status: 502, headers: headers });
         }
 
@@ -126,6 +138,7 @@ export async function GET(request) {
 
         return Response.json({ playlister: playlister }, { headers: headers });
     } catch (fejl) {
+        headers["Cache-Control"] = "no-store";
         return Response.json({ fejl: fejl.message }, { status: 500, headers: headers });
     }
 }
