@@ -42,7 +42,7 @@
 
 **Produces:** `let personer = [ { navn, farve, playlister: [ { navn, sange: [sang-objekt] } ] } ]` og `fastSang(soegning, nr)` som returnerer `FASTE_SANGE[soegning][nr]` eller `null`.
 
-- [ ] 8 personer: Johan, Danial, Eline, Elisabeth + 4 opdigtede. 2 playlister hver, 4-6 sange, kun sange med nr 0-4. Genrer fordeles, så de dækker alle 12 genrer i `swipe.js`.
+- [ ] 4 personer: Johan, Danial, Eline, Elisabeth. 2 playlister hver, 4-6 sange, kun sange med nr 0-4.
 - [ ] `null`-sange fjernes, når arrayet bygges.
 - [ ] Commit.
 
