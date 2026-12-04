@@ -45,6 +45,7 @@ Filerne deler funktioner med hinanden, så de skal indlæses i denne rækkefølg
 i HTML'en: `spotify/indstillinger.js` → `spotify/login.js` → `spotify/api.js` → filen i `sider/`.
 
 `spotify/fast-data.js` skal komme før `spotify/api.js` og `data/personer.js`, som bruger den.
+Swipe-siden indlæser også `data/personer.js` (efter `fast-data.js`), så den kan vise, hvem der kan lide den samme kunstner.
 Den sociale side indlæser kun: `spotify/indstillinger.js` → `spotify/fast-data.js` → `data/personer.js` → `sider/social.js`.
 
 ## Kør lokalt

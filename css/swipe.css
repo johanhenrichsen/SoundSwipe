@@ -94,6 +94,14 @@
 }
 
 
+/* Beskeden om hvem der også kan lide kunstneren */
+#faelles-folk {
+  color: #ff4f7b; /* samme pink som resten af siden */
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+
 /* ---------- Fortryd og Vis min playlist nu ---------- */
 
 /* Mindre og mere stille end de runde swipe-knapper */
