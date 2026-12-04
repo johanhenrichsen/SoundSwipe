@@ -27,9 +27,15 @@ js/                       Det, der sker i browseren
     fast-data.js          Faste sange og playlister, så vi ikke kalder Spotify, mens vi udvikler.
   data/
     personer.js           Faste testpersoner med playlister til den sociale side.
+  swipe/                  Swipe-sidens kode, delt op efter hvad den gør
+    faelles.js            Data, elementer på siden og hjælpefunktioner, som de andre filer deler.
+    genrer.js             Genrevalget: genre-knapperne og Start.
+    sangeSwipe.js         Hent sange, swipe, fortryd og træk kortet.
+    playlist.js           Vis playlisten og gem den på Spotify.
+    anbefalinger.js       Anbefalede playlister med yndlingskunstneren.
   sider/                  Én fil pr. side
     forside.js            Det, der sker på forsiden.
-    swipe.js              Det, der sker på swipe-siden (genrer, sangkort, playlist, anbefalinger).
+    swipe.js              Starter swipe-siden og sætter knapperne op (resten ligger i swipe/).
     social.js             Det, der sker på den sociale side (swipe på playlister, matches).
 
 api/                      Kører på Vercels server, IKKE i browseren
@@ -45,6 +51,7 @@ Filerne deler funktioner med hinanden, så de skal indlæses i denne rækkefølg
 i HTML'en: `spotify/indstillinger.js` → `spotify/login.js` → `spotify/api.js` → filen i `sider/`.
 
 `spotify/fast-data.js` skal komme før `spotify/api.js` og `data/personer.js`, som bruger den.
+Swipe-siden indlæser filerne i `swipe/` mellem `spotify/api.js` og `sider/swipe.js`, med `swipe/faelles.js` først.
 Den sociale side indlæser kun: `spotify/indstillinger.js` → `spotify/fast-data.js` → `data/personer.js` → `sider/social.js`.
 
 ## Kør lokalt

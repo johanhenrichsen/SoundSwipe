@@ -243,10 +243,3 @@
   letter-spacing: 1px;
 }
 
-
-/* ---------- Link til den sociale side ---------- */
-
-.social-link {
-  color: var(--pink);
-  font-weight: bold;
-}
