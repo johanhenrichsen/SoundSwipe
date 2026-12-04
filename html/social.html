@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSwipe – Folk og matches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/faelles.css">
+    <!-- swipe.css giver kortet, de runde knapper og hjørneknapperne samme udseende som på swipe-siden -->
+    <link rel="stylesheet" href="../css/swipe.css">
+    <link rel="stylesheet" href="../css/social.css">
+</head>
+<body>
+    <!-- html/social.html: swipe på andres playlister, se dine matches og se alle folk -->
+    <a href="forside.html" id="tilbage-knap" class="hjoerne-knap">← Forside</a>
+    <a href="swipe.html" id="swipe-link" class="hjoerne-knap">Swipe sange</a>
+
+    <h1>Sound<span class="rod">Swipe</span></h1>
+
+    <!-- Vises kun, hvis man ikke har lavet en playliste på swipe-siden endnu -->
+    <div id="ingen-playlist" class="boks" hidden>
+        <h2>Lav først en playliste</h2>
+        <p class="graa">Andre kan kun matche med dig, når de kan se, hvad du kan lide.</p>
+        <a href="swipe.html"><button>Swipe sange</button></a>
+    </div>
+
+    <!-- Swipe på playlister. Kortet fyldes af js/sider/social.js -->
+    <div id="swipe-sektion">
+        <h2>Swipe på playlister</h2>
+        <div id="kort"></div>
+        <button id="knap-nej" class="swipe-knap">✖</button>
+        <button id="knap-ja" class="swipe-knap">♥</button>
+        <p id="match-besked"></p>
+        <p id="taeller"></p>
+
+        <h2>Dine matches</h2>
+        <div id="matches"></div>
+    </div>
+
+    <h2>Folk på SoundSwipe</h2>
+    <div id="folk"></div>
+
+    <script src="../js/spotify/indstillinger.js"></script>
+    <script src="../js/spotify/fast-data.js"></script>
+    <script src="../js/data/personer.js"></script>
+    <script src="../js/sider/social.js"></script>
+</body>
+</html>

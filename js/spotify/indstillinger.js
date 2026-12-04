@@ -12,9 +12,10 @@ const SPOTIFY_CLIENT_ID = "851074342da743c78e66289c1f5ab9f4";
 // Hvad appen beder brugeren om lov til hos Spotify.
 const SPOTIFY_SCOPES = "user-read-private playlist-modify-private playlist-modify-public";
 
-// Sidernes filnavne, så de kun står ét sted. Begge sider ligger i mappen html/.
+// Sidernes filnavne, så de kun står ét sted. Alle sider ligger i mappen html/.
 const SIDE_FORSIDE = "forside.html";
 const SIDE_SWIPE = "swipe.html";
+const SIDE_SOCIAL = "social.html";
 
 // Adressen på den side, vi kører på lige nu, fx "127.0.0.1" eller "soundswipe-bice.vercel.app".
 let adresse = window.location.hostname;

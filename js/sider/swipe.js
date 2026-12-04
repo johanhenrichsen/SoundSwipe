@@ -354,6 +354,10 @@ function visPlaylist() {
 
     let tekst = "<h2>Din playlist</h2>";
 
+    // Husk playlisten i browseren, så den sociale side (social.html) kan bruge den.
+    // JSON.stringify laver arrayet om til tekst, fordi localStorage kun kan gemme tekst.
+    localStorage.setItem("min_playlist", JSON.stringify(lavPlaylist()));
+
     if (lavPlaylist().length == 0) {
         playlistDiv.innerHTML = tekst + "<p>Du likede ingen sange.</p>";
         return;
@@ -370,6 +374,7 @@ function visPlaylist() {
     }
 
     tekst = tekst + "<button id='gem-knap'>Gem på Spotify</button>";
+    tekst = tekst + "<p><a href='" + SIDE_SOCIAL + "' class='social-link'>Find folk med samme smag →</a></p>";
     playlistDiv.innerHTML = tekst;
     document.querySelector("#gem-knap").addEventListener("click", gemPlaylist);
 

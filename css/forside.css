@@ -11,3 +11,16 @@
   margin-top: 20px;
   color: var(--graa-tekst);
 }
+
+/* Den anden knap på forsiden er mørk, så "Start med at swipe" stadig er den vigtigste */
+.anden-knap {
+  display: block;
+  margin: 12px auto 0 auto;
+  background-color: var(--kort);
+  color: var(--tekst);
+  border: 2px solid var(--graa-tekst);
+}
+
+.anden-knap:hover {
+  border-color: var(--pink);
+}

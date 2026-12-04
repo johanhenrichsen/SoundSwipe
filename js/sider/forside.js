@@ -44,6 +44,15 @@ async function startForside() {
         window.location.href = SIDE_SWIPE;
     });
     startBoks.appendChild(knap);
+
+    // Den sociale side: se folk og matches.
+    let socialKnap = document.createElement("button");
+    socialKnap.innerText = "Se folk og matches";
+    socialKnap.className = "anden-knap";
+    socialKnap.addEventListener("click", function () {
+        window.location.href = SIDE_SOCIAL;
+    });
+    startBoks.appendChild(socialKnap);
 }
 
 startForside();
