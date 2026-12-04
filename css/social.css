@@ -1,7 +1,7 @@
 /* =============================================================
    css/social.css
    Kun til den sociale side (html/social.html).
-   Kortet og de runde knapper kommer fra swipe.css, farverne fra faelles.css.
+   Hjørneknapperne kommer fra swipe.css, farverne fra faelles.css.
    ============================================================= */
 
 h2 {
@@ -27,19 +27,6 @@ h2 {
   border-radius: 20px;
   padding: 20px 15px;
   margin: 20px auto;
-}
-
-/* "af Eline" under playlistens navn */
-#kort .ejer {
-  color: var(--pink);
-  margin-bottom: 8px;
-}
-
-/* "Det er et match med ...!" */
-#match-besked {
-  color: var(--groen);
-  font-size: 22px;
-  min-height: 1em;
 }
 
 
@@ -68,12 +55,12 @@ h2 {
   text-align: left;
 }
 
-.match summary {
-  cursor: pointer;
-  font-size: 18px;
+.match h3 {
+  font-weight: normal;
+  margin: 4px 0;
 }
 
-.match h3 {
+.match h4 {
   font-weight: normal;
   margin: 12px 0 4px 0;
 }
