@@ -2,8 +2,7 @@
 // js/sider/swipe.js
 // Logik til swipe-siden (swipe.html): vælg genrer, swipe sange,
 // vis playlisten og anbefal andre playlister.
-// Kræver: js/spotify/indstillinger.js, js/spotify/login.js, js/spotify/api.js,
-//         js/data/personer.js (de andre brugere, se folkDerKanLide)
+// Kræver: js/spotify/indstillinger.js, js/spotify/login.js, js/spotify/api.js
 //
 // Swipe virker UDEN login. Login sker først, når man vil gemme
 // playlisten på sin egen Spotify-konto.
@@ -62,7 +61,6 @@ let genreValgDiv = document.querySelector("#genre-valg");
 let genreKnapperDiv = document.querySelector("#genre-knapper");
 let valgteGenrerTekst = document.querySelector("#valgte-genrer");
 let startKnap = document.querySelector("#start-knap");
-let faellesFolkTekst = document.querySelector("#faelles-folk");
 
 
 // ---------- Hjælpefunktioner ----------
@@ -294,12 +292,8 @@ function naesteSang(liste, valg) {
     if (nuvaerendeIndex >= sange.length) {
         return;
     }
-    let sang = sange[nuvaerendeIndex];
-    faellesFolkTekst.innerText = "";
     if (liste != null) {
-        liste.push(sang);
-        // Et like (eller superlike): vis hvem af de andre der også kan lide kunstneren.
-        faellesFolkTekst.innerText = lavFaellesTekst(sang);
+        liste.push(sange[nuvaerendeIndex]);
     }
     historik.push(valg);
     nuvaerendeIndex = nuvaerendeIndex + 1;
@@ -335,57 +329,7 @@ function fortrydSwipe() {
     }
 
     nuvaerendeIndex = nuvaerendeIndex - 1;
-    faellesFolkTekst.innerText = "";
     visSang();
-}
-
-
-// ---------- Folk med samme smag ----------
-
-// Den første kunstner på en sang. "kunstner" kan være flere navne, fx "Queen, David Bowie".
-function foersteKunstner(sang) {
-    return sang.kunstner.split(", ")[0];
-}
-
-// Navnene på de personer (fra js/data/personer.js), der har kunstneren i en af deres playlister.
-// Hver person tjekkes én gang, så et navn kommer kun med én gang.
-function folkDerKanLide(kunstner) {
-    let navne = [];
-    for (let person of personer) {
-        let fundet = false;
-        for (let playlist of person.playlister) {
-            for (let sang of playlist.sange) {
-                if (foersteKunstner(sang) === kunstner) {
-                    fundet = true;
-                }
-            }
-        }
-        if (fundet === true) {
-            navne.push(person.navn);
-        }
-    }
-    return navne;
-}
-
-// Laver beskeden, fx "♥ Johan og Eline kan også lide Queen!".
-// Kan ingen lide kunstneren, bliver beskeden tom.
-function lavFaellesTekst(sang) {
-    let kunstner = foersteKunstner(sang);
-    let navne = folkDerKanLide(kunstner);
-    if (navne.length === 0) {
-        return "";
-    }
-
-    // Navnene sættes sammen med komma, og "og" før det sidste navn.
-    let tekst = navne[0];
-    for (let i = 1; i < navne.length; i++) {
-        if (i === navne.length - 1) {
-            tekst = tekst + " og " + navne[i];
-        } else {
-            tekst = tekst + ", " + navne[i];
-        }
-    }
-    return "♥ " + tekst + " kan også lide " + kunstner + "!";
 }
 
 
