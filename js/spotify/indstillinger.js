@@ -41,3 +41,9 @@ if (erLokal) {
     SANGE_API = "https://soundswipe-bice.vercel.app/api/sange";
     PLAYLISTER_API = "https://soundswipe-bice.vercel.app/api/playlister";
 }
+
+// Fast data i stedet for API-kald, mens vi udvikler (se js/spotify/fast-data.js).
+//   true:  sange og playlister læses fra arrays i fast-data.js. Der sendes ingen kald til Spotify.
+//   false: sange og playlister hentes fra vores API'er som normalt. Brug false, når vi afleverer.
+// At gemme en playlist på brugerens konto kalder altid Spotify, også når den står på true.
+const BRUG_FAST_DATA = true;

@@ -10,6 +10,9 @@
 //
 // Svarene kommer som JSON (kapitel 27). svar.json() laver JSON-teksten
 // om til JavaScript-data, ligesom JSON.parse.
+//
+// Er BRUG_FAST_DATA true (js/spotify/indstillinger.js), svarer hentSange() og
+// hentPlaylister() i stedet med de faste arrays fra js/spotify/fast-data.js.
 // =============================================================
 
 
@@ -17,6 +20,14 @@
 
 // Henter 10 sange. side 0 = de første 10, side 1 = de næste 10 osv.
 async function hentSange(soegning, side) {
+    if (BRUG_FAST_DATA) {
+        // Den faste data har kun den første side. Findes søgningen ikke, får man en tom liste.
+        if (side > 0 || FASTE_SANGE[soegning] == undefined) {
+            return [];
+        }
+        return FASTE_SANGE[soegning];
+    }
+
     let adresse = SANGE_API + "?q=" + encodeURIComponent(soegning) + "&offset=" + side * 10;
     let svar = await fetch(adresse);
     let data = await svar.json();
@@ -30,6 +41,13 @@ async function hentSange(soegning, side) {
 
 // Søger efter playlister, fx med navnet på en kunstner. Giver op til 10 tilbage.
 async function hentPlaylister(soegning) {
+    if (BRUG_FAST_DATA) {
+        if (FASTE_PLAYLISTER[soegning] == undefined) {
+            return [];
+        }
+        return FASTE_PLAYLISTER[soegning];
+    }
+
     let adresse = PLAYLISTER_API + "?q=" + encodeURIComponent(soegning);
     let svar = await fetch(adresse);
     let data = await svar.json();
