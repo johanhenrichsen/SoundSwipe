@@ -16,18 +16,18 @@
     <a href="forside.html" id="tilbage-knap" class="hjoerne-knap">← Forside</a>
     <button type="button" id="logud-knap" class="hjoerne-knap" hidden>Log ud</button>
 
-    <h1>Sound<span class="rod">Swipe</span></h1>
+    <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
 
-    <!-- Genrevalg: brugeren vælger genrer, før sangene hentes (se js/sider/swipe.js) -->
+    <!-- Genrevalg: brugeren vælger genrer, før sangene hentes (se js/swipe/genrer.js) -->
     <div id="genre-valg">
         <h2>Vælg genrer</h2>
-        <!-- Genre-knapperne laves af js/sider/swipe.js ud fra listen GENRER -->
+        <!-- Genre-knapperne laves af js/swipe/genrer.js ud fra listen genrer -->
         <div id="genre-knapper"></div>
         <p id="valgte-genrer">Ingen genrer valgt</p>
         <button id="start-knap">Start</button>
     </div>
 
-    <!-- Swipe-området: sangkortet fyldes af js/sider/swipe.js -->
+    <!-- Swipe-området: sangkortet fyldes af js/swipe/swipe.js -->
     <div id="kort"></div>
 <button id="knap-nej" class="swipe-knap">✖</button>
 <button id="knap-super" class="swipe-knap">★</button>
@@ -46,14 +46,17 @@
     <!-- Anbefalede playlister, vises under brugerens playlist -->
     <div id="anbefalinger"></div>
 
-    <script src="../js/spotify/indstillinger.js"></script>
-    <script src="../js/spotify/fast-data.js"></script>
-    <script src="../js/spotify/login.js"></script>
-    <script src="../js/spotify/api.js"></script>
-    <script src="../js/swipe/faelles.js"></script>
+    <!-- Filer, som flere sider bruger -->
+    <script src="../js/faelles/indstillinger.js"></script>
+    <script src="../js/faelles/hjaelp.js"></script>
+    <script src="../js/faelles/login.js"></script>
+    <script src="../js/data/fast-data.js"></script>
+    <script src="../js/faelles/spotify.js"></script>
+    <!-- Swipe-sidens egne filer. swipe.js skal være sidst -->
+    <script src="../js/swipe/variabler.js"></script>
     <script src="../js/swipe/genrer.js"></script>
     <script src="../js/swipe/playlist.js"></script>
     <script src="../js/swipe/anbefalinger.js"></script>
-    <script src="../js/sider/swipe.js"></script>
+    <script src="../js/swipe/swipe.js"></script>
 </body>
 </html>

@@ -1,26 +1,88 @@
 /* =============================================================
    css/forside.css
-   Kun til forsiden (html/forside.html). Bruger farverne fra faelles.css.
+   Kun til forsiden (html/forside.html).
+   Farver, skrift og knapper kommer fra faelles.css.
+
+   Indhold:
+     1. Knapperne
+     2. Sådan virker det
+     3. Billedgalleri
    ============================================================= */
 
-/* Den mørke boks med start-knappen */
+
+/* ---------- 1. Knapperne ---------- */
+
+/* Boksen med knapperne (de sættes ind af js/forside/forside.js) */
 #start-boks {
-  background-color: #121212;
-  border-radius: 12px;
+  background-color: var(--kort);
+  border-radius: 8px;
   padding: 20px;
-  margin-top: 20px;
-  color: var(--graa-tekst);
+  margin: 20px 0;
 }
 
-/* Den anden knap på forsiden er mørk, så "Start med at swipe" stadig er den vigtigste */
+/* "Se folk og matches" står ved siden af "Start med at swipe", men uden farve */
 .anden-knap {
-  display: block;
-  margin: 12px auto 0 auto;
-  background-color: var(--kort);
+  margin-left: 8px;
+  background-color: transparent;
   color: var(--tekst);
-  border: 2px solid var(--graa-tekst);
+  border: 1px solid var(--tekst);
 }
 
 .anden-knap:hover {
-  border-color: var(--pink);
+  border-color: var(--groen);
+  color: var(--groen);
+}
+
+
+/* ---------- 2. Sådan virker det ---------- */
+
+/* De tre trin står ved siden af hinanden som små kort */
+.trin-kort {
+  display: inline-block;
+  vertical-align: top;
+  width: 28%;
+  margin: 4px;
+  padding: 10px;
+  background-color: var(--kort);
+  border-radius: 8px;
+}
+
+.trin-kort p {
+  font-size: 15px;
+}
+
+/* Det grønne tal øverst i kortet.
+   Står efter reglen ovenfor, så den vinder over den */
+.trin-kort .trin-nr {
+  font-size: 24px;
+  color: var(--groen);
+  margin: 0;
+}
+
+
+/* ---------- 3. Billedgalleri ---------- */
+
+/* Billederne står ved siden af hinanden */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;           /* er der ikke plads, hopper de ned på næste linje */
+  justify-content: center;   /* billederne står i midten */
+  gap: 10px;                 /* afstand mellem billederne */
+}
+
+/* Ét billede med tekst under */
+.gallery-item {
+  width: 160px;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;       /* billedet fylder hele bredden */
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Teksten under billedet */
+.gallery-item .desc {
+  padding: 4px 0;
 }

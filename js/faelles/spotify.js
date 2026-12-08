@@ -1,7 +1,7 @@
 // =============================================================
-// js/spotify/api.js
+// js/faelles/spotify.js
 // Henter og gemmer data hos Spotify.
-// Kræver: js/spotify/indstillinger.js, js/spotify/login.js
+// Kræver: js/faelles/indstillinger.js, js/faelles/login.js, js/data/fast-data.js
 //
 // To slags kald:
 //   - UDEN login: hentSange() og hentPlaylister() spørger vores egne API'er
@@ -11,8 +11,8 @@
 // Svarene kommer som JSON (kapitel 27). svar.json() laver JSON-teksten
 // om til JavaScript-data, ligesom JSON.parse.
 //
-// Er BRUG_FAST_DATA true (js/spotify/indstillinger.js), svarer hentSange() og
-// hentPlaylister() i stedet med de faste arrays fra js/spotify/fast-data.js.
+// Er BRUG_FAST_DATA true (js/faelles/indstillinger.js), svarer hentSange() og
+// hentPlaylister() i stedet med de faste arrays fra js/data/fast-data.js.
 // =============================================================
 
 

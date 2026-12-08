@@ -14,28 +14,33 @@ html/                     Siderne (det man ser)
   social.html             Den sociale side: se matches og folk.
 
 css/                      Udseendet
-  faelles.css             Farver, skrift og knapper, som begge sider bruger.
+  faelles.css             Farver, skrift, knapper og hjørneknapper, som alle sider bruger.
   forside.css             Kun forsiden.
-  swipe.css               Swipe-siden. Den sociale side bruger den også til hjørneknapperne.
+  swipe.css               Kun swipe-siden.
   social.css              Kun den sociale side.
 
-js/                       Det, der sker i browseren
-  spotify/                Alt, der taler med Spotify
+js/                       Det, der sker i browseren. Én mappe pr. side + det, der deles.
+  faelles/                Bruges af flere sider
     indstillinger.js      Faste værdier (client ID, adresser, sidenavne). Ret dem kun her.
+    hjaelp.js             Små hjælpefunktioner (goerSikker, forkort).
     login.js              Log ind og ud med Spotify og hold login'et gyldigt.
-    api.js                Hent sange og playlister, og gem playlister på Spotify.
+    spotify.js            Hent sange og playlister, og gem playlister på Spotify.
+  data/                   Faste lister
     fast-data.js          Faste sange og playlister, så vi ikke kalder Spotify, mens vi udvikler.
-  data/
     personer.js           Faste testpersoner med playlister til den sociale side.
-  swipe/                  Swipe-sidens kode, delt op efter hvad den gør
-    faelles.js            Data, elementer på siden og hjælpefunktioner, som de andre filer deler.
+  forside/
+    forside.js            Det, der sker på forsiden.
+  swipe/                  Alt til swipe-siden
+    variabler.js          Data og elementer på siden, som swipe-filerne deler.
     genrer.js             Genrevalget: genre-knapperne og Start.
     playlist.js           Vis playlisten og gem den på Spotify.
     anbefalinger.js       Anbefalede playlister med yndlingskunstneren.
-  sider/                  Én fil pr. side
-    forside.js            Det, der sker på forsiden.
     swipe.js              Selve swipet: hent sange, swipe, fortryd, træk kortet, knapper og opstart.
+  social/
     social.js             Det, der sker på den sociale side (matches og folk).
+
+Hvor ligger koden? Hører den til én side, ligger den i sidens mappe.
+Bruges den af flere sider, ligger den i faelles/. Er det bare en fast liste, ligger den i data/.
 
 api/                      Kører på Vercels server, IKKE i browseren
   sange.js                Henter sange fra Spotify, uden at brugeren skal logge ind.
@@ -46,12 +51,12 @@ Mappen `api/` skal hedde præcis `api` og ligge i roden - ellers finder Vercel d
 
 ## Rækkefølgen af scripts
 
-Filerne deler funktioner med hinanden, så de skal indlæses i denne rækkefølge
-i HTML'en: `spotify/indstillinger.js` → `spotify/login.js` → `spotify/api.js` → filen i `sider/`.
+Filerne deler funktioner med hinanden, så rækkefølgen i HTML'en betyder noget:
+først filerne i `faelles/` og `data/`, så sidens egne filer, og sidens hovedfil til sidst.
 
-`spotify/fast-data.js` skal komme før `spotify/api.js` og `data/personer.js`, som bruger den.
-Swipe-siden indlæser filerne i `swipe/` mellem `spotify/api.js` og `sider/swipe.js`, med `swipe/faelles.js` først.
-Den sociale side indlæser kun: `spotify/indstillinger.js` → `spotify/fast-data.js` → `data/personer.js` → `sider/social.js`.
+- Forsiden: `faelles/indstillinger.js` → `faelles/login.js` → `forside/forside.js`
+- Swipe-siden: `faelles/indstillinger.js` → `faelles/hjaelp.js` → `faelles/login.js` → `data/fast-data.js` → `faelles/spotify.js` → `swipe/variabler.js` → `swipe/genrer.js` → `swipe/playlist.js` → `swipe/anbefalinger.js` → `swipe/swipe.js`
+- Den sociale side: `faelles/indstillinger.js` → `faelles/hjaelp.js` → `data/fast-data.js` → `data/personer.js` → `social/social.js`
 
 ## Kør lokalt
 

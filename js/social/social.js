@@ -1,7 +1,7 @@
 // =============================================================
-// js/sider/social.js
+// js/social/social.js
 // Logik til den sociale side (social.html): se dine matches og se alle folk.
-// Kræver: js/spotify/indstillinger.js, js/spotify/fast-data.js, js/data/personer.js
+// Kræver: js/faelles/indstillinger.js, js/faelles/hjaelp.js, js/data/fast-data.js, js/data/personer.js
 //
 // Man swiper kun på sange (på swipe-siden). Her swiper man ikke.
 //
@@ -29,15 +29,6 @@ let folkDiv = document.querySelector("#folk");
 
 
 // ---------- Hjælpefunktioner ----------
-
-// Samme funktion som i js/swipe/faelles.js: gør tekst sikker at sætte ind med innerHTML.
-function goerSikker(tekst) {
-    let ren = tekst.split("&").join("&amp;");
-    ren = ren.split("<").join("&lt;");
-    ren = ren.split(">").join("&gt;");
-    ren = ren.split("'").join("&#39;");
-    return ren;
-}
 
 // Henter din playliste fra browseren. Har du ikke lavet en endnu, får du et tomt array.
 // JSON.parse laver teksten om til et array igen.
@@ -137,14 +128,14 @@ function visMatches() {
             tekst = tekst +
                 "<div class='match'>" +
                 "<h3>" + lavIkon(person) + goerSikker(person.navn) + "</h3>" +
-                "<p>I kan begge lide: " + goerSikker(faelles.join(", ")) + "</p>" +
+                "<p>I har " + faelles.length + " kunstnere til fælles: " + goerSikker(faelles.join(", ")) + "</p>" +
                 lavPlaylistListe(person) +
                 "</div>";
         }
     }
 
     if (tekst === "") {
-        tekst = "<p class='graa'>Ingen matches endnu. Swipe flere sange, og prøv igen!</p>";
+        tekst = "<p class='graa'>Ingen matches endnu. Du matcher med en person, når I har mindst " + MATCH_GRAENSE + " kunstnere til fælles. Swipe flere sange, eller se under Folk på SoundSwipe, hvem du er tættest på.</p>";
     }
     matchesDiv.innerHTML = tekst;
 }
@@ -161,14 +152,27 @@ function lavPlaylistListe(person) {
     return tekst;
 }
 
-// Viser alle folk på SoundSwipe.
+// Viser alle folk på SoundSwipe, og hvor meget din smag ligner deres.
+// Ude til højre står, hvor mange af personens kunstnere du også kan lide, fx "3 af 8".
 function visFolk() {
     let tekst = "";
     for (let person of personer) {
+        let faelles = faellesKunstnere(person);
+        let deres = kunstnereI(personensSange(person));
+
+        let faellesTekst = "Ingen fælles kunstnere endnu";
+        if (faelles.length > 0) {
+            faellesTekst = "Fælles: " + faelles.join(", ");
+        }
+
         tekst = tekst +
             "<div class='person'>" + lavIkon(person) +
-            "<span class='navn'>" + goerSikker(person.navn) + "</span>" +
-            "<span class='graa'>" + person.playlister.length + " playlister</span></div>";
+                "<div class='person-info'>" +
+                    "<span class='navn'>" + goerSikker(person.navn) + "</span>" +
+                    "<span class='graa'>" + goerSikker(faellesTekst) + "</span>" +
+                "</div>" +
+                "<span class='antal'>" + faelles.length + " af " + deres.length + "</span>" +
+            "</div>";
     }
     folkDiv.innerHTML = tekst;
 }

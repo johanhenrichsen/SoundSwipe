@@ -1,7 +1,7 @@
 // =============================================================
 // js/swipe/anbefalinger.js
 // Anbefalede playlister med den kunstner, brugeren bedst kan lide.
-// Kræver: js/swipe/faelles.js, js/spotify/api.js (hentPlaylister)
+// Kræver: js/swipe/variabler.js, js/faelles/hjaelp.js, js/faelles/spotify.js (hentPlaylister)
 // Indlæses af html/swipe.html (se rækkefølgen dér).
 // =============================================================
 

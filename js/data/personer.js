@@ -1,7 +1,7 @@
 // =============================================================
 // js/data/personer.js
 // Faste testpersoner til den sociale side (html/social.html).
-// Kræver: js/spotify/fast-data.js (sangene hentes derfra)
+// Kræver: js/data/fast-data.js (sangene hentes derfra)
 //
 // Personerne er ikke rigtige brugere. De står i stedet for de brugere,
 // en database ville give os. Hver person har et navn, en farve til sit

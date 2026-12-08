@@ -1,10 +1,10 @@
 // =============================================================
-// js/spotify/fast-data.js
+// js/data/fast-data.js
 // Fast data, så siden ikke kalder Spotify hver gang, mens vi udvikler.
-// Bruges kun, når BRUG_FAST_DATA er true i js/spotify/indstillinger.js.
+// Bruges kun, når BRUG_FAST_DATA er true i js/faelles/indstillinger.js.
 //
 // Dataene er hentet én gang fra vores egne API'er (api/sange.js og api/playlister.js) den 2026-12-04.
-// Kunstnerne svarer til listen "genrer" i js/sider/swipe.js. Tilføjer I en ny kunstner dér,
+// Kunstnerne svarer til listen "genrer" i js/swipe/genrer.js. Tilføjer I en ny kunstner dér,
 // findes der ingen fast data til den, og den bliver bare sprunget over.
 // =============================================================
 

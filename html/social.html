@@ -8,8 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/faelles.css">
-    <!-- swipe.css giver hjørneknapperne samme udseende som på swipe-siden -->
-    <link rel="stylesheet" href="../css/swipe.css">
     <link rel="stylesheet" href="../css/social.css">
 </head>
 <body>
@@ -17,18 +15,19 @@
     <a href="forside.html" id="tilbage-knap" class="hjoerne-knap">← Forside</a>
     <a href="swipe.html" id="swipe-link" class="hjoerne-knap">Swipe sange</a>
 
-    <h1>Sound<span class="rod">Swipe</span></h1>
+    <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
 
-    <!-- Dine matches. Fyldes af js/sider/social.js -->
+    <!-- Dine matches. Fyldes af js/social/social.js -->
     <h2>Dine matches</h2>
     <div id="matches"></div>
 
     <h2>Folk på SoundSwipe</h2>
     <div id="folk"></div>
 
-    <script src="../js/spotify/indstillinger.js"></script>
-    <script src="../js/spotify/fast-data.js"></script>
+    <script src="../js/faelles/indstillinger.js"></script>
+    <script src="../js/faelles/hjaelp.js"></script>
+    <script src="../js/data/fast-data.js"></script>
     <script src="../js/data/personer.js"></script>
-    <script src="../js/sider/social.js"></script>
+    <script src="../js/social/social.js"></script>
 </body>
 </html>

@@ -12,14 +12,58 @@
 </head>
 <body>
     <!-- html/forside.html: forsiden med en kort tekst og en "Start"-knap -->
-    <h1>Sound<span class="rod">Swipe</span></h1>
+    <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
     <p class="intro">SoundSwipe er en musiksmagsberegner i Tinder-format. Swipe til højre eller venstre på sange, og få din helt egen playlist til sidst. Klik ind på en genre for at se lignende sange, og se, hvilke andre brugere der har samme musiksmag som dig. Find din musikidentitet – ét swipe ad gangen!</p>
 
-    <!-- Start-knappen sættes ind her af js/sider/forside.js -->
+    <!-- Start-knappen sættes ind her af js/forside/forside.js -->
     <div id="start-boks"></div>
 
-    <script src="../js/spotify/indstillinger.js"></script>
-    <script src="../js/spotify/login.js"></script>
-    <script src="../js/sider/forside.js"></script>
+    <!-- Sådan virker det: tre små kort, der forklarer appen -->
+    <h2>Sådan virker det</h2>
+    <div id="trin">
+        <div class="trin-kort">
+            <p class="trin-nr">1</p>
+            <p>Vælg genrer</p>
+        </div>
+        <div class="trin-kort">
+            <p class="trin-nr">2</p>
+            <p>Swipe på sange</p>
+        </div>
+        <div class="trin-kort">
+            <p class="trin-nr">3</p>
+            <p>Få playliste og find matches</p>
+        </div>
+    </div>
+
+    <!-- Billedgalleri: fire billeder med en kort tekst under hver -->
+    <h2>Find din lyd</h2>
+
+    <div class="gallery">
+
+    <div class="gallery-item">
+      <img src="../billeder/dj.jpg" alt="DJ ved mixerpulten" width="600" height="400">
+      <div class="desc">Elektronisk</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="../billeder/guitarer.jpg" alt="Guitarer i et musikrum" width="600" height="400">
+      <div class="desc">Rock</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="../billeder/saenger.jpg" alt="Sanger på scenen" width="600" height="400">
+      <div class="desc">Pop</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="../billeder/koncert.jpg" alt="Publikum til koncert" width="600" height="400">
+      <div class="desc">Koncerter</div>
+    </div>
+
+    </div>
+
+    <script src="../js/faelles/indstillinger.js"></script>
+    <script src="../js/faelles/login.js"></script>
+    <script src="../js/forside/forside.js"></script>
 </body>
 </html>

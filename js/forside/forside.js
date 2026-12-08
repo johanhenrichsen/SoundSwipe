@@ -1,7 +1,7 @@
 // =============================================================
-// js/sider/forside.js
+// js/forside/forside.js
 // Logik til forsiden (html/forside.html).
-// Kræver: js/spotify/indstillinger.js, js/spotify/login.js
+// Kræver: js/faelles/indstillinger.js, js/faelles/login.js
 //
 // Man behøver ikke logge ind for at swipe, så forsiden har kun en "Start"-knap.
 // Men Spotify sender brugeren tilbage HERTIL efter login (når de gemmer en

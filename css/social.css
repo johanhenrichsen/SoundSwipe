@@ -1,57 +1,64 @@
 /* =============================================================
    css/social.css
    Kun til den sociale side (html/social.html).
-   Hjørneknapperne kommer fra swipe.css, farverne fra faelles.css.
+   Farver, skrift og links i toppen kommer fra faelles.css.
+
+   Indhold:
+     1. Overskrifter og tekst
+     2. Når man mangler en playliste
+     3. Det runde ikon
+     4. Dine matches
+     5. Folk på SoundSwipe
    ============================================================= */
+
+
+/* ---------- 1. Overskrifter og tekst ---------- */
 
 h2 {
   font-weight: normal;
-  letter-spacing: 1px;
   margin-top: 30px;
 }
 
-/* Grå brødtekst */
+/* Mindre vigtig tekst */
 .graa {
-  font-family: Arial, sans-serif;
   color: var(--graa-tekst);
 }
 
-/* Hjørneknappen til swipe-siden står til højre */
-#swipe-link {
-  right: 15px;
-}
 
-/* Den mørke boks, når man mangler en playliste */
+/* ---------- 2. Når man mangler en playliste ---------- */
+
 .boks {
   background-color: var(--kort);
-  border-radius: 20px;
+  border-radius: 8px;
   padding: 20px 15px;
-  margin: 20px auto;
+  margin: 20px 0;
 }
 
 
-/* ---------- Det runde ikon med forbogstavet ---------- */
+/* ---------- 3. Det runde ikon med forbogstavet ---------- */
 
+/* Farven på ikonet står ved hver person i js/data/personer.js */
 .ikon {
   display: inline-block;
+  vertical-align: middle;
   width: 36px;
   height: 36px;
-  line-height: 38px;
-  border-radius: 50%;
+  line-height: 38px;     /* bogstavet står midt i cirklen */
+  border-radius: 50%;    /* 50% = en cirkel */
   margin-right: 10px;
   color: white;
   text-align: center;
-  vertical-align: middle;
 }
 
 
-/* ---------- Dine matches ---------- */
+/* ---------- 4. Dine matches ---------- */
 
+/* Ét kort pr. match */
 .match {
   background-color: var(--kort);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   text-align: left;
 }
 
@@ -66,28 +73,58 @@ h2 {
 }
 
 .match p {
-  font-family: Arial, sans-serif;
   color: var(--graa-tekst);
   margin: 2px 0;
 }
 
+/* Playlisterne og sangene under "I har ... kunstnere til fælles" står i tynd skrift.
+   h4 = playlistens navn. h4 ~ p = alle sangene, der kommer efter et playlistenavn */
+.match h4,
+.match h4 ~ p {
+  font-family: Arial, sans-serif;
+}
 
-/* ---------- Folk på SoundSwipe ---------- */
+/* Lidt mere luft mellem sangene, så de ikke står oven i hinanden */
+.match h4 ~ p {
+  margin: 6px 0;   /* 6px over og under hver sang (før 2px) */
+}
 
-#folk {
+/* ---------- 5. Folk på SoundSwipe ---------- */
+
+/* Én række pr. person: ikon til venstre, info i midten, "3 af 8" til højre */
+.person {
+  display: flex;
+  align-items: center;   /* alt står i midten lodret */
+  background-color: var(--kort);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
   text-align: left;
 }
 
-.person {
-  display: flex;
-  align-items: center;
-  background-color: var(--kort);
-  border-radius: 12px;
-  padding: 8px;
-  margin-bottom: 8px;
+/* Midten fylder al den plads, der er tilbage */
+.person-info {
+  flex-grow: 1;
 }
 
-.person .navn {
-  flex-grow: 1;
+/* Navn og fælles kunstnere står under hinanden */
+.person-info .navn,
+.person-info .graa {
+  display: block;
+}
+
+.person-info .navn {
   font-size: 18px;
+}
+
+.person-info .graa {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* "3 af 8" ude til højre */
+.antal {
+  margin-left: 10px;
+  color: var(--groen);
+  font-size: 16px;
 }

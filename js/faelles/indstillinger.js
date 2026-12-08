@@ -1,5 +1,5 @@
 // =============================================================
-// js/spotify/indstillinger.js
+// js/faelles/indstillinger.js
 // Faste værdier, som resten af koden bruger. Ret dem kun her.
 // Vi bruger const, fordi værdierne aldrig ændres, mens siden kører.
 // =============================================================
@@ -43,7 +43,7 @@ if (erLokal) {
     PLAYLISTER_API = "https://soundswipe-bice.vercel.app/api/playlister";
 }
 
-// Fast data i stedet for API-kald, mens vi udvikler (se js/spotify/fast-data.js).
+// Fast data i stedet for API-kald, mens vi udvikler (se js/data/fast-data.js).
 //   true:  sange og playlister læses fra arrays i fast-data.js. Der sendes ingen kald til Spotify.
 //   false: sange og playlister hentes fra vores API'er som normalt. Brug false, når vi afleverer.
 // At gemme en playlist på brugerens konto kalder altid Spotify, også når den står på true.

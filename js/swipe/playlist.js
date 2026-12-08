@@ -1,7 +1,7 @@
 // =============================================================
 // js/swipe/playlist.js
 // Brugerens playlist: vis den, og gem den på Spotify.
-// Kræver: js/swipe/faelles.js, js/swipe/anbefalinger.js, js/spotify/login.js, js/spotify/api.js
+// Kræver: js/swipe/variabler.js, js/swipe/anbefalinger.js, js/faelles/hjaelp.js, js/faelles/login.js, js/faelles/spotify.js
 // Indlæses af html/swipe.html (se rækkefølgen dér).
 // =============================================================
 
@@ -47,7 +47,7 @@ function visPlaylist() {
     }
 
     tekst = tekst + "<button id='gem-knap'>Gem på Spotify</button>";
-    tekst = tekst + " <button id='social-knap' class='ekstra-knap'>Find folk med samme smag →</button>";
+    tekst = tekst + " <button id='social-knap'>Find folk med samme smag</button>";
     playlistDiv.innerHTML = tekst;
     document.querySelector("#gem-knap").addEventListener("click", gemPlaylist);
     // Knappen sender en videre til den sociale side, ligesom "Se folk og matches" på forsiden.

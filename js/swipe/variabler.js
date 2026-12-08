@@ -1,7 +1,7 @@
 // =============================================================
-// js/swipe/faelles.js
+// js/swipe/variabler.js
 // Det, som alle swipe-filerne deler: brugerens valg, elementerne på siden
-// og små hjælpefunktioner. Skal indlæses før de andre filer i js/swipe/.
+// og små hjælpefunktioner til swipe-siden. Skal indlæses før de andre filer i js/swipe/.
 // Kræver: intet
 // Indlæses af html/swipe.html (se rækkefølgen dér).
 // =============================================================
@@ -37,17 +37,6 @@ let startKnap = document.querySelector("#start-knap");
 
 
 // ---------- Hjælpefunktioner ----------
-
-// Gør en tekst sikker at sætte ind med innerHTML. Navne på sange og playlister kommer fra
-// andre, og de kan indeholde HTML-kode. Vi bytter tegnene < > & og ' ud med tegn, som
-// browseren bare viser som tekst. split og join står i kapitel 16.
-function goerSikker(tekst) {
-    let ren = tekst.split("&").join("&amp;");
-    ren = ren.split("<").join("&lt;");
-    ren = ren.split(">").join("&gt;");
-    ren = ren.split("'").join("&#39;");
-    return ren;
-}
 
 // Giver en kopi af et array uden det sidste element.
 function fjernSidste(liste) {

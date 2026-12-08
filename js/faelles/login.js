@@ -1,7 +1,7 @@
 // =============================================================
-// js/spotify/login.js
+// js/faelles/login.js
 // Log ind og ud med Spotify. Bruges af begge sider.
-// Kræver: js/spotify/indstillinger.js
+// Kræver: js/faelles/indstillinger.js
 //
 // BEMÆRK: Login-delen er Spotifys faste opskrift ("Authorization Code med PKCE").
 // Den bruger ting, som ikke er en del af pensum (fetch, async/await, crypto).

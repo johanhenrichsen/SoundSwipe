@@ -1,15 +1,15 @@
 // =============================================================
-// js/sider/swipe.js
+// js/swipe/swipe.js
 // Swipe-siden (swipe.html): hent sange, swipe, fortryd, træk kortet,
 // sæt knapperne op og start siden. Alt om selve swipet ligger her.
 //
-// Resten af siden ligger i js/swipe/:
-//   faelles.js       data, elementer på siden og hjælpefunktioner
+// Resten af siden ligger i de andre filer i js/swipe/:
+//   variabler.js     data, elementer på siden og hjælpefunktioner
 //   genrer.js        genrevalget
 //   playlist.js      vis og gem playlisten
 //   anbefalinger.js  anbefalede playlister
 // Denne fil skal indlæses sidst, fordi den bruger funktioner fra dem alle.
-// Kræver: js/spotify/indstillinger.js, js/spotify/login.js, js/spotify/api.js og alle filer i js/swipe/
+// Kræver: alle filer i js/faelles/ og de andre filer i js/swipe/
 //
 // Swipe virker UDEN login. Login sker først, når man vil gemme
 // playlisten på sin egen Spotify-konto.
@@ -62,6 +62,25 @@ async function hentSangeTilGenre(genreObjekt) {
     }
 }
 
+// Titlen og kunstneren skal altid stå på én linje, så ✖ ★ ♥ ikke flytter sig.
+// Lange titler får derfor mindre skrift (se .lang-titel og .meget-lang-titel i css/swipe.css).
+// Tallene er målt: så mange tegn kan stå på én linje ved hver skriftstørrelse.
+let STOR_TITEL = 22;       // op til 22 tegn: almindelig skrift
+let LANG_TITEL = 30;       // 23-30 tegn: mindre skrift
+let MAKS_TITEL = 40;       // 31-40 tegn: endnu mindre skrift. Længere titler klippes af.
+let MAKS_KUNSTNER = 35;
+
+// Finder den klasse, titlen skal have, ud fra hvor lang den er.
+function titelKlasse(titel) {
+    if (titel.length <= STOR_TITEL) {
+        return "";
+    } else if (titel.length <= LANG_TITEL) {
+        return "lang-titel";
+    } else {
+        return "meget-lang-titel";
+    }
+}
+
 // Viser sangen på plads nuvaerendeIndex. Er vi igennem alle sange, vises playlisten.
 function visSang() {
     if (nuvaerendeIndex >= sange.length) {
@@ -80,7 +99,7 @@ function visSang() {
     let afspiller = "<iframe src='https://open.spotify.com/embed/track/" + sang.id + "' width='100%' height='80'></iframe>";
 
     kortDiv.style.transform = "";
-    kortDiv.innerHTML = billede + "<h2>" + goerSikker(sang.navn) + "</h2>" + "<p>" + goerSikker(sang.kunstner) + "</p>" + afspiller;
+    kortDiv.innerHTML = billede + "<h2 class='" + titelKlasse(sang.navn) + "'>" + goerSikker(forkort(sang.navn, MAKS_TITEL)) + "</h2>" + "<p>" + goerSikker(forkort(sang.kunstner, MAKS_KUNSTNER)) + "</p>" + afspiller;
     taeller.innerText = "Sang " + (nuvaerendeIndex + 1) + " af " + sange.length;
 
     // "Fortryd" kan kun bruges, når der er swipet mindst én sang.

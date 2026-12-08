@@ -1,49 +1,75 @@
 /* =============================================================
    css/swipe.css
-   Kun til swipe-siden (html/swipe.html). Bruger farverne fra faelles.css.
+   Kun til swipe-siden (html/swipe.html).
+   Farver, skrift og links i toppen kommer fra faelles.css.
+
+   Indhold:
+     1. Genrevalg
+     2. Sangkortet
+     3. ✖ / ★ / ♥ knapper
+     4. Fortryd og Vis min playlist nu
+     5. Tæller og playlist
+     6. Knappen til den sociale side
+     7. Anbefalede playlister
    ============================================================= */
 
 
-/* ---------- Knapper i hjørnerne ---------- */
+/* ---------- 1. Genrevalg ---------- */
 
-.hjoerne-knap {
-  position: fixed;
-  top: 15px;
+/* Boksen med genrer: et mørkt kort, ligesom sangkortet */
+#genre-valg {
   background-color: var(--kort);
-  color: var(--tekst);
-  font-family: inherit;
+  border-radius: 8px;
+  padding: 20px 15px;
+  margin: 20px 0;
+}
+
+#genre-valg h2 {
+  margin-top: 0;
   font-weight: normal;
+}
+
+/* Genre-knapperne: tre pr. række og høje nok til et billede.
+   Billedet og farven på hver knap står i js/swipe/genrer.js */
+.genre-knap {
+  display: inline-block;
+  width: 31%;
+  height: 80px;
+  margin: 1%;
+  padding: 5px;
+  border-radius: 8px;
   font-size: 15px;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 500px;
+  font-weight: normal;
+  color: white;
+  text-shadow: 0 2px 6px black;   /* så teksten kan læses oven på billedet */
+  background-size: cover;         /* billedet fylder hele knappen */
+  background-position: center;
 }
 
-.hjoerne-knap:hover {
-  background-color: var(--pink);
-  color: var(--baggrund);
+/* En valgt genre får en grøn kant */
+.genre-knap.valgt {
+  outline: 4px solid var(--groen);
+  outline-offset: -4px;   /* kanten står inden i knappen */
 }
 
-#tilbage-knap {
-  left: 15px;
+/* Teksten der viser de valgte genrer */
+#valgte-genrer {
+  margin: 12px 0;
+  color: var(--graa-tekst);
 }
 
-#logud-knap {
-  right: 15px;
-}
 
-
-/* ---------- Sangkortet ---------- */
+/* ---------- 2. Sangkortet ---------- */
 
 #kort {
   width: 300px;
-  margin: 20px auto;
-  background-color: var(--kort);
-  border-radius: 20px;
+  margin: 20px auto;     /* auto = kortet står i midten */
   padding: 15px;
-  cursor: grab;
-  user-select: none;
-  touch-action: pan-y;
+  background-color: var(--kort);
+  border-radius: 8px;
+  cursor: grab;          /* musen bliver til en hånd, der kan gribe */
+  user-select: none;     /* teksten bliver ikke markeret, når man trækker */
+  touch-action: pan-y;   /* på mobil kan man stadig scrolle op og ned */
 }
 
 /* Skjul kortet, når der ikke er nogen sang i det */
@@ -53,85 +79,106 @@
 
 #kort img {
   width: 100%;
-  border-radius: 12px;
-  pointer-events: none;
+  border-radius: 8px;
+  pointer-events: none;   /* man kan ikke trække billedet ud af kortet */
 }
 
+/* Sangens titel */
 #kort h2 {
   margin: 10px 0 0 0;
   font-weight: normal;
 }
 
+/* Lange titler får mindre skrift, så de kan stå på én linje
+   (se titelKlasse i js/swipe/swipe.js).
+   Den ekstra margin holder kortet lige højt, så ✖ ★ ♥ bliver stående samme sted. */
+#kort h2.lang-titel {
+  font-size: 18px;
+  margin: 13px 0 7px 0;
+}
+
+#kort h2.meget-lang-titel {
+  font-size: 14px;
+  margin: 15px 0 9px 0;
+}
+
+/* Kunstnerens navn */
 #kort p {
   margin: 4px 0 0 0;
-  font-family: Arial, sans-serif;
   color: var(--graa-tekst);
 }
 
 
-/* ---------- Runde ✖ / ★ / ♥ knapper ---------- */
+/* ---------- 3. ✖ / ★ / ♥ knapper ---------- */
 
+/* Runde knapper */
 .swipe-knap {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;   /* 50% = en cirkel */
   padding: 0;
-  font-size: 26px;
-  color: white;
-  margin: 0 20px;
+  margin: 0 12px;
+  font-size: 22px;
+  color: rgb(255, 255, 255);
 }
 
 #knap-nej {
-  background-color: var(--pink);
-}
-
-#knap-ja {
-  background-color: var(--groen);
+  background-color: var(--roed);
 }
 
 #knap-super {
   background-color: var(--blaa);
 }
 
+#knap-ja {
+  background-color: var(--groen);
+}
 
-/* ---------- Fortryd og Vis min playlist nu ---------- */
+
+/* ---------- 4. Fortryd og Vis min playlist nu ---------- */
 
 /* Mindre og mere stille end de runde swipe-knapper */
 .ekstra-knap {
-  background-color: var(--kort);
+  background-color: transparent;
   color: var(--tekst);
-  border: 2px solid var(--graa-tekst);
-  font-family: inherit;
-  font-weight: normal;
-  padding: 10px 20px;
-  margin: 0 6px;
+  border: 1px solid var(--tekst);
+  margin: 10px 4px 0 4px;
 }
 
 .ekstra-knap:hover {
-  border-color: var(--pink);
+  border-color: var(--groen);
+  color: var(--groen);
 }
 
-/* Fortryd er grå og kan ikke klikkes, før man har swipet en sang */
+/* Fortryd er gennemsigtig og kan ikke klikkes, før man har swipet en sang */
 .ekstra-knap:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
 
-/* ---------- Tæller og playlist ---------- */
+/* ---------- 5. Tæller og playlist ---------- */
 
 #taeller {
-  font-family: Arial, sans-serif;
   color: var(--graa-tekst);
 }
 
 #playlist {
-  font-family: Arial, sans-serif;
-  text-align: left;
+  margin-top: 20px;
+  text-align: left;   /* lister er lettere at læse, når de står til venstre */
 }
 
 
-/* ---------- Anbefalede playlister ---------- */
+/* ---------- 6. Knappen til den sociale side ---------- */
+
+/* "Find folk med samme smag" står på sin egen linje under "Gem på Spotify" */
+#social-knap {
+  display: block;   /* block = starter på en ny linje */
+  margin: 12px 0 0;
+}
+
+
+/* ---------- 7. Anbefalede playlister ---------- */
 
 #anbefalinger {
   margin-top: 30px;
@@ -143,103 +190,29 @@
 }
 
 #anbefalinger p {
-  font-family: Arial, sans-serif;
   color: var(--graa-tekst);
 }
 
-/* Ét kort pr. playlist: lille billede til venstre, navn til højre */
+/* Én række pr. playlist: lille billede til venstre, navn til højre */
 .playlist-kort {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: 12px;               /* afstand mellem billede og navn */
+  margin-bottom: 8px;
   padding: 8px;
   background-color: var(--kort);
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--tekst);
-  text-decoration: none;
-  font-family: Arial, sans-serif;
+  text-decoration: none;   /* ingen streg under linket */
 }
 
 .playlist-kort:hover {
-  background-color: #2a2e37;
+  color: var(--groen);
 }
 
 .playlist-kort img {
   width: 56px;
   height: 56px;
-  border-radius: 8px;
-  object-fit: cover;
+  border-radius: 4px;
+  object-fit: cover;   /* billedet bliver beskåret i stedet for at blive mast */
 }
-
-
-
-/* ---------- Genrevalg ---------- */
-
-/* Boksen med genrer: et mørkt kort, ligesom sangkortet */
-#genre-valg {
-  background-color: var(--kort);
-  border-radius: 20px;
-  padding: 20px 15px;
-  margin: 20px auto;
-}
-
-#genre-valg h2 {
-  margin-top: 0;
-  font-weight: normal;
-  letter-spacing: 1px;
-}
-
-/* Genre-knapperne: tre pr. række og høje nok til et billede */
-.genre-knap {
-  display: inline-block;
-  width: 31%;
-  height: 80px;
-  margin: 1%;
-  padding: 5px;
-  border-radius: 16px;
-  font-family: inherit;
-  font-weight: normal;
-  font-size: 15px;
-  color: white;
-  text-shadow: 0 2px 6px black; /* så teksten kan læses oven på et billede */
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.15s;
-}
-
-/* Farven på hver knap står i GENRER i js/sider/swipe.js og vises, indtil billedet er hentet */
-
-/* Knappen bliver lidt større, når musen er over den */
-.genre-knap:hover {
-  transform: scale(1.05);
-}
-
-/* En valgt genre får en grøn kant, så man kan se, hvad man har valgt */
-.genre-knap.valgt {
-  outline: 4px solid var(--groen);
-  outline-offset: -4px;
-}
-
-/* Teksten der viser de valgte genrer */
-#valgte-genrer {
-  display: inline-block;
-  margin: 12px 0;
-  padding: 8px 18px;
-  border: 2px solid var(--pink);
-  border-radius: 500px;
-  background-color: var(--baggrund);
-  color: var(--tekst);
-  font-size: 18px;
-  letter-spacing: 1px;
-}
-
-/* Start-knappen fylder hele bredden */
-#start-knap {
-  width: 100%;
-  font-family: inherit;
-  font-weight: normal;
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-

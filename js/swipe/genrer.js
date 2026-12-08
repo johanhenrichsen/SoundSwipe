@@ -1,7 +1,7 @@
 // =============================================================
 // js/swipe/genrer.js
 // Genrevalget: genre-knapperne, deres billeder og Start-knappen.
-// Kræver: js/swipe/faelles.js, js/spotify/api.js (hentSange)
+// Kræver: js/swipe/variabler.js, js/faelles/hjaelp.js, js/faelles/spotify.js (hentSange)
 // Indlæses af html/swipe.html (se rækkefølgen dér).
 // =============================================================
 

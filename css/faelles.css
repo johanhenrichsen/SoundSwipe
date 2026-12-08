@@ -1,49 +1,112 @@
 /* =============================================================
    css/faelles.css
-   Design som begge sider deler: farver, skrift og knapper.
+   Det, som ALLE sider deler. Bruges af forside, swipe og social.
+
+   Indhold:
+     1. Farver
+     2. Siden og skriften
+     3. Overskrift og logo
+     4. Knapper
+     5. Links i toppen
    ============================================================= */
 
-/* Farverne samlet ét sted - ret dem her, så ændres hele siden */
+
+/* ---------- 1. Farver ---------- */
+
+/* Alle farver står her. Ret en farve her, så ændres den på alle sider.
+   Brug dem sådan: color: var(--pink); */
 :root {
-  --baggrund: #111318;
-  --kort: #1e2128;
-  --tekst: white;
-  --graa-tekst: #b3b3b3;
-  --pink: #ff4f7b;
+  --baggrund: #000000;          /* siden bagved alt */
+  --kort: #292c34;              /* mørke bokse og kort */
+  --tekst: rgb(248, 243, 243);  /* almindelig tekst */
+  --graa-tekst: #e8f0e9;        /* mindre vigtig tekst */
+  --pink: #ededed;
   --groen: #1ed760;
   --blaa: #3d8bff;
+  --roed: #ec1111;
 }
 
+
+/* ---------- 2. Siden og skriften ---------- */
+
+/* Al tekst arver skriften og farven herfra */
 body {
   font-family: "Luckiest Guy", cursive;
-  max-width: 400px;
-  margin: 30px auto;
-  padding: 0 15px;
-  background-color: var(--baggrund);
   color: var(--tekst);
-  text-align: center;
+  background-color: var(--baggrund);
+  text-align: center;  /* al tekst står i midten */
+  max-width: 800px;
+  margin: 20px auto;   /* auto = siden står i midten af skærmen */
+  padding: 0 15px;
 }
 
-/* Den pink del af "SoundSwipe"-logoet */
-.rod {
-  color: var(--pink);
+/* Links er grønne og understregede, så man kan se, at de kan klikkes */
+a {
+  color: var(--groen);
 }
 
-/* Almindelig brødtekst */
+/* Knapper og felter arver IKKE skriften af sig selv, så det siger vi her */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+
+/* ---------- 3. Overskrift og logo ---------- */
+
+/* SoundSwipe-logoet øverst på alle sider. I HTML:
+   <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
+   Ret her, så ændres logoet på alle tre sider */
+
+/* Hele logoet: størrelsen gælder både "Sound" og "Swipe" */
+.logo {
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+/* "Sound" - står til venstre */
+.logo-sound {
+  color: #1ed760;
+}
+
+/* "Swipe" - står lige efter "Sound" på samme linje */
+.logo-swipe {
+  color: #ffffff;
+}
+
+/* Teksten under logoet på forsiden */
 .intro {
-  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.5;   /* lidt luft mellem linjerne */
 }
 
-/* Standard-knap: grøn Spotify-stil */
+
+/* ---------- 4. Knapper ---------- */
+
+/* Alle knapper er grønne, med mindre en anden regel siger noget andet */
 button {
   background-color: var(--groen);
   color: black;
   border: none;
-  border-radius: 500px;
-  padding: 14px 32px;
+  border-radius: 8px;
+  padding: 10px 22px;
   font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+  cursor: pointer;   /* musen bliver til en hånd */
+}
+
+
+/* ---------- 5. Links i toppen ---------- */
+
+/* "← Forside", "Log ud" og "Swipe sange" står som almindelige links øverst */
+.hjoerne-knap {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 8px;
+  color: var(--tekst);
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.hjoerne-knap:hover {
+  color: var(--groen);
 }
