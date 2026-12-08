@@ -1,18 +1,5 @@
-/* =============================================================
-   css/social.css
-   Kun til den sociale side (html/social.html).
-   Farver, skrift og links i toppen kommer fra faelles.css.
+/* Social-siden */
 
-   Indhold:
-     1. Overskrifter og tekst
-     2. Når man mangler en playliste
-     3. Det runde ikon
-     4. Dine matches
-     5. Folk på SoundSwipe
-   ============================================================= */
-
-
-/* ---------- 1. Overskrifter og tekst ---------- */
 
 h2 {
   font-weight: normal;
@@ -25,8 +12,6 @@ h2 {
 }
 
 
-/* ---------- 2. Når man mangler en playliste ---------- */
-
 .boks {
   background-color: var(--kort);
   border-radius: 8px;
@@ -35,25 +20,21 @@ h2 {
 }
 
 
-/* ---------- 3. Det runde ikon med forbogstavet ---------- */
-
-/* Farven på ikonet står ved hver person i js/data/personer.js */
+/* Ikon med forbogstav */
 .ikon {
   display: inline-block;
   vertical-align: middle;
   width: 36px;
   height: 36px;
-  line-height: 38px;     /* bogstavet står midt i cirklen */
-  border-radius: 50%;    /* 50% = en cirkel */
+  line-height: 38px;
+  border-radius: 50%;
   margin-right: 10px;
   color: white;
   text-align: center;
 }
 
 
-/* ---------- 4. Dine matches ---------- */
-
-/* Ét kort pr. match */
+/* Et match */
 .match {
   background-color: var(--kort);
   border-radius: 8px;
@@ -77,24 +58,22 @@ h2 {
   margin: 2px 0;
 }
 
-/* Playlisterne og sangene under "I har ... kunstnere til fælles" står i tynd skrift.
-   h4 = playlistens navn. h4 ~ p = alle sangene, der kommer efter et playlistenavn */
+/* Playlister og sange i et match */
 .match h4,
 .match h4 ~ p {
   font-family: Arial, sans-serif;
 }
 
-/* Lidt mere luft mellem sangene, så de ikke står oven i hinanden */
+/* Luft mellem sangene */
 .match h4 ~ p {
-  margin: 6px 0;   /* 6px over og under hver sang (før 2px) */
+  margin: 6px 0;
 }
 
-/* ---------- 5. Folk på SoundSwipe ---------- */
 
-/* Én række pr. person: ikon til venstre, info i midten, "3 af 8" til højre */
+/* En person */
 .person {
   display: flex;
-  align-items: center;   /* alt står i midten lodret */
+  align-items: center;
   background-color: var(--kort);
   border-radius: 8px;
   padding: 8px;
@@ -102,12 +81,11 @@ h2 {
   text-align: left;
 }
 
-/* Midten fylder al den plads, der er tilbage */
 .person-info {
   flex-grow: 1;
 }
 
-/* Navn og fælles kunstnere står under hinanden */
+/* Navn og fælles kunstnere */
 .person-info .navn,
 .person-info .graa {
   display: block;
@@ -122,7 +100,7 @@ h2 {
   margin-top: 2px;
 }
 
-/* "3 af 8" ude til højre */
+/* "3 af 8" */
 .antal {
   margin-left: 10px;
   color: var(--groen);

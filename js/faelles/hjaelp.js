@@ -1,13 +1,7 @@
-// =============================================================
-// js/faelles/hjaelp.js
-// Små hjælpefunktioner, som flere sider bruger.
-// Kræver: intet
-// =============================================================
+// Små hjælpefunktioner til flere sider
 
 
-// Gør en tekst sikker at sætte ind med innerHTML. Navne på sange og playlister kommer fra
-// andre, og de kan indeholde HTML-kode. Vi bytter tegnene < > & og ' ud med tegn, som
-// browseren bare viser som tekst. split og join står i kapitel 16.
+// Gør tekst sikker at sætte ind med innerHTML
 function goerSikker(tekst) {
     let ren = tekst.split("&").join("&amp;");
     ren = ren.split("<").join("&lt;");
@@ -16,9 +10,7 @@ function goerSikker(tekst) {
     return ren;
 }
 
-// Klipper en tekst af, hvis den er længere end maks tegn, og sætter "..." på.
-// Fx bliver forkort("Training Season (Live from the Royal Albert Hall)", 22) til "Training Season (L...".
-// slice giver et stykke af teksten, og trim fjerner et mellemrum til sidst.
+// Klipper tekst af efter maks tegn og sætter "..." på
 function forkort(tekst, maks) {
     if (tekst.length <= maks) {
         return tekst;

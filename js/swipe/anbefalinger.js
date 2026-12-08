@@ -1,31 +1,18 @@
-// =============================================================
-// js/swipe/anbefalinger.js
-// Anbefalede playlister med den kunstner, brugeren bedst kan lide.
-// Kræver: js/swipe/variabler.js, js/faelles/hjaelp.js, js/faelles/spotify.js (hentPlaylister)
-// Indlæses af html/swipe.html (se rækkefølgen dér).
-// =============================================================
+// Anbefalede playlister med brugerens yndlingskunstner
 
 
-// ---------- Anbefalede playlister ----------
-
-// Finder den kunstner, brugeren bedst kan lide.
-// Superlikes vægter højest: har brugeren superliket noget, vælges kunstneren
-// blandt superlikes. Ellers vælges den blandt de almindelige likes.
-// Returnerer kunstnerens navn, eller null hvis brugeren ikke har liket noget.
+// Finder den kunstner, brugeren har liket flest sange af (superlikes tæller først)
 function yndlingsKunstner() {
     let liste = likedeSange;
     if (superlikedeSange.length > 0) {
         liste = superlikedeSange;
     }
 
-    // Tæl sange pr. kunstner i et array af objekter, fx [{ kunstner: "Drake", antal: 2 }]
-    let optaelling = [];
+    let optaelling = [];   // fx [{ kunstner: "Drake", antal: 2 }]
 
     for (let i = 0; i < liste.length; i++) {
-        // "kunstner" kan være flere navne ("A, B"). Vi tæller kun den første.
         let kunstner = liste[i].kunstner.split(", ")[0];
 
-        // Findes kunstneren allerede i optællingen?
         let fundet = null;
         for (let j = 0; j < optaelling.length; j++) {
             if (optaelling[j].kunstner == kunstner) {
@@ -44,7 +31,6 @@ function yndlingsKunstner() {
         return null;
     }
 
-    // Find den kunstner med flest sange (samme idé som "find største værdi" i kapitel 13).
     let bedste = optaelling[0];
     for (let i = 1; i < optaelling.length; i++) {
         if (optaelling[i].antal > bedste.antal) {
@@ -54,7 +40,7 @@ function yndlingsKunstner() {
     return bedste.kunstner;
 }
 
-// Henter playlister med yndlingskunstneren og viser dem under brugerens playlist.
+// Henter og viser playlister med yndlingskunstneren
 async function visAnbefalinger() {
     let kunstner = yndlingsKunstner();
     if (kunstner == null) {
@@ -77,9 +63,7 @@ async function visAnbefalinger() {
     }
 }
 
-// Laver HTML til ét kort med billede og navn, som åbner playlisten i Spotify.
-// Navnet går gennem goerSikker, fordi playlister er lavet af andre brugere,
-// og navnet derfor kan indeholde hvad som helst - også HTML-kode.
+// Laver HTML til ét playlist-kort
 function lavPlaylistKort(playlist) {
     let billede = "";
     if (playlist.billede != null) {

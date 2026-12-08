@@ -1,15 +1,6 @@
-// =============================================================
-// js/data/fast-data.js
-// Fast data, så siden ikke kalder Spotify hver gang, mens vi udvikler.
-// Bruges kun, når BRUG_FAST_DATA er true i js/faelles/indstillinger.js.
-//
-// Dataene er hentet én gang fra vores egne API'er (api/sange.js og api/playlister.js) den 2026-12-04.
-// Kunstnerne svarer til listen "genrer" i js/swipe/genrer.js. Tilføjer I en ny kunstner dér,
-// findes der ingen fast data til den, og den bliver bare sprunget over.
-// =============================================================
+// Faste sange og playlister, så vi ikke kalder Spotify, mens vi udvikler
 
-// Sange pr. søgning. Nøglen er søgningen, fx "artist:Queen". Værdien er et array af sang-objekter,
-// præcis som api/sange.js sender dem: { id, uri, navn, kunstner, billede }
+// Sange pr. søgning, fx "artist:Queen"
 const FASTE_SANGE = {
     "artist:Taylor Swift": [
         {
@@ -1810,8 +1801,7 @@ const FASTE_SANGE = {
     ]
 };
 
-// Playlister pr. kunstner. Værdien er et array af playlist-objekter,
-// præcis som api/playlister.js sender dem: { id, navn, billede, link }
+// Playlister pr. kunstner
 const FASTE_PLAYLISTER = {
     "Taylor Swift": [
         {

@@ -1,16 +1,7 @@
-// =============================================================
-// js/data/personer.js
-// Faste testpersoner til den sociale side (html/social.html).
-// Kræver: js/data/fast-data.js (sangene hentes derfra)
-//
-// Personerne er ikke rigtige brugere. De står i stedet for de brugere,
-// en database ville give os. Hver person har et navn, en farve til sit
-// bogstav-ikon og nogle playlister. Man swiper på playlisterne, aldrig på personen.
-// =============================================================
+// Faste testpersoner til social-siden
 
 
-// Finder én sang i de faste data. soegning er fx "artist:Queen", nr er sangens plads (0 = første).
-// Findes sangen ikke, får man null, og så bliver den sprunget over (se nyPlaylist).
+// Finder én sang i fast-data.js, fx fastSang("artist:Queen", 0)
 function fastSang(soegning, nr) {
     let liste = FASTE_SANGE[soegning];
     if (liste == undefined || nr >= liste.length) {
@@ -19,7 +10,7 @@ function fastSang(soegning, nr) {
     return liste[nr];
 }
 
-// Laver et playlist-objekt og fjerner sange, der ikke blev fundet (null).
+// Laver en playlist og springer sange over, der ikke findes
 function nyPlaylist(navn, sange) {
     let fundne = [];
     for (let i = 0; i < sange.length; i++) {
@@ -30,8 +21,6 @@ function nyPlaylist(navn, sange) {
     return { navn: navn, sange: fundne };
 }
 
-
-// ---------- Personerne ----------
 
 let personer = [
     {

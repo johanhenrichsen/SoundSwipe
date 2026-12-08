@@ -5,17 +5,7 @@
     <title>SoundSwipe</title>
 </head>
 <body>
-    <!--
-        index.html (i roden)
-        Denne fil viser ikke noget selv. Den sender bare videre til forsiden i html/.
-
-        Den SKAL ligge her, fordi:
-          - Vercel åbner index.html, når man går ind på soundswipe-bice.vercel.app
-          - Spotify sender brugeren tilbage til roden efter login (Redirect URI)
-
-        window.location.search er alt efter "?" i adressen, fx ?code=... fra Spotify.
-        Det tager vi med, så forsiden kan gøre login færdigt.
-    -->
+    <!-- Sender videre til forsiden (Vercel og Spotify-login går til roden) -->
     <script>
         window.location.replace("html/forside.html" + window.location.search);
     </script>

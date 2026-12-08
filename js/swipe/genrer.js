@@ -1,20 +1,7 @@
-// =============================================================
-// js/swipe/genrer.js
-// Genrevalget: genre-knapperne, deres billeder og Start-knappen.
-// Kræver: js/swipe/variabler.js, js/faelles/hjaelp.js, js/faelles/spotify.js (hentSange)
-// Indlæses af html/swipe.html (se rækkefølgen dér).
-// =============================================================
+// Genrevalget på swipe-siden
 
 
-// ---------- Genrerne ----------
-
-// Alle genrer, man kan vælge imellem (et array af objekter, kapitel 15).
-//   navn:      den danske tekst på knappen
-//   genre:     et kort id til knappen og listen over valgte genrer
-//   kunstnere: kendte kunstnere i genren. Sangene hentes fra dem, så man får kendte sange.
-//              Et albumcover fra den FØRSTE kunstner bliver knappens billede.
-//   farve:     knappens farve, indtil billedet er hentet
-//   billede:   fyldes ud, når billedet er hentet
+// Genrerne. Sangene hentes fra kunstnerne, og knappens billede fra den første kunstner.
 let genrer = [
     { navn: "Pop",         genre: "pop",        kunstnere: ["Taylor Swift", "Dua Lipa", "Sabrina Carpenter", "The Weeknd"],   farve: "#ec4899", billede: null },
     { navn: "Rock",        genre: "rock",       kunstnere: ["Foo Fighters", "Queen", "Nirvana", "The Killers"],                farve: "#3d8bff", billede: null },
@@ -31,10 +18,7 @@ let genrer = [
 ];
 
 
-// ---------- Genrevalg ----------
-
-// Tegner alle genre-knapperne forfra. Valgte genrer får klassen "valgt",
-// og farven og albumcoveret sættes som baggrund.
+// Tegner alle genre-knapperne
 function visGenreKnapper() {
     let tekst = "";
 
@@ -56,13 +40,12 @@ function visGenreKnapper() {
 
     genreKnapperDiv.innerHTML = tekst;
 
-    // Knapperne er nye, så de skal have deres klik igen.
     for (let i = 0; i < genrer.length; i++) {
         lavGenreKlik(genrer[i].genre);
     }
 }
 
-// Gør knappen til én genre klar til at blive klikket på.
+// Giver en genre-knap sit klik
 function lavGenreKlik(genre) {
     let knap = document.querySelector("#genre-" + genre);
     knap.addEventListener("click", function () {
@@ -70,7 +53,7 @@ function lavGenreKlik(genre) {
     });
 }
 
-// Første klik vælger genren, næste klik fjerner den igen.
+// Vælger eller fravælger en genre
 function skiftGenre(genre) {
     if (valgteGenrer.includes(genre)) {
         let nyeGenrer = [];
@@ -87,12 +70,11 @@ function skiftGenre(genre) {
     visValgteGenrer();
 }
 
-// Viser hvilke genrer, der er valgt lige nu.
+// Viser hvilke genrer der er valgt
 function visValgteGenrer() {
     if (valgteGenrer.length == 0) {
         valgteGenrerTekst.innerText = "Ingen genrer valgt";
     } else {
-        // Vis de danske navne på de valgte genrer.
         let navne = [];
         for (let i = 0; i < genrer.length; i++) {
             if (valgteGenrer.includes(genrer[i].genre)) {
@@ -103,10 +85,8 @@ function visValgteGenrer() {
     }
 }
 
-// Henter en sang af genrens første kunstner og gemmer det første albumcover i genre-objektet.
-// Billedet sættes kun på den ene knap, så de andre knapper ikke tegnes forfra,
-// mens brugeren trykker på dem. Går det galt, beholder knappen bare sin farve.
-async function visGenreBillede(genreObjekt) {
+// Henter et albumcover til genre-knappen
+async function visGenreBillede(genreObjekt) {  
     try {
         let fundneSange = await hentSange("artist:" + genreObjekt.kunstnere[0], 0);
 
@@ -117,11 +97,11 @@ async function visGenreBillede(genreObjekt) {
             knap.style.backgroundImage = "url(" + genreObjekt.billede + ")";
         }
     } catch (fejl) {
-        // Intet billede - knappen beholder sin farve.
+        // Intet billede, knappen beholder sin farve
     }
 }
 
-// Køres, når brugeren trykker "Start": skjul genrevalget, hent sange og vis den første.
+// Start-knappen: henter sange og viser den første
 async function startMedGenrer() {
     if (valgteGenrer.length == 0) {
         valgteGenrerTekst.innerText = "Vælg mindst én genre";
@@ -132,7 +112,6 @@ async function startMedGenrer() {
     visSwipeKnapper(true);
     await hentAlleSange();
 
-    // Fik vi ingen sange (fx ingen internet), går vi tilbage til genrevalget.
     if (sange.length == 0) {
         visSwipeKnapper(false);
         genreValgDiv.hidden = false;

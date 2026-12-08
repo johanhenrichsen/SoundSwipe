@@ -1,25 +1,12 @@
-/* =============================================================
-   css/faelles.css
-   Det, som ALLE sider deler. Bruges af forside, swipe og social.
-
-   Indhold:
-     1. Farver
-     2. Siden og skriften
-     3. Overskrift og logo
-     4. Knapper
-     5. Links i toppen
-   ============================================================= */
+/* Fælles for alle sider */
 
 
-/* ---------- 1. Farver ---------- */
-
-/* Alle farver står her. Ret en farve her, så ændres den på alle sider.
-   Brug dem sådan: color: var(--pink); */
+/* Farver */
 :root {
-  --baggrund: #000000;          /* siden bagved alt */
-  --kort: #292c34;              /* mørke bokse og kort */
-  --tekst: rgb(248, 243, 243);  /* almindelig tekst */
-  --graa-tekst: #e8f0e9;        /* mindre vigtig tekst */
+  --baggrund: #000000;
+  --kort: #292c34;
+  --tekst: rgb(248, 243, 243);
+  --graa-tekst: #e8f0e9;
   --pink: #ededed;
   --groen: #1ed760;
   --blaa: #3d8bff;
@@ -27,62 +14,52 @@
 }
 
 
-/* ---------- 2. Siden og skriften ---------- */
-
-/* Al tekst arver skriften og farven herfra */
+/* Skrift og farve til hele siden */
 body {
   font-family: "Luckiest Guy", cursive;
   color: var(--tekst);
   background-color: var(--baggrund);
-  text-align: center;  /* al tekst står i midten */
+  text-align: center;
   max-width: 800px;
-  margin: 20px auto;   /* auto = siden står i midten af skærmen */
+  margin: 20px auto;
   padding: 0 15px;
 }
 
-/* Links er grønne og understregede, så man kan se, at de kan klikkes */
+/* Links */
 a {
   color: var(--groen);
 }
 
-/* Knapper og felter arver IKKE skriften af sig selv, så det siger vi her */
+/* Knapper får samme skrift som siden */
 button, input, select, textarea {
   font-family: inherit;
 }
 
 
-/* ---------- 3. Overskrift og logo ---------- */
-
-/* SoundSwipe-logoet øverst på alle sider. I HTML:
-   <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
-   Ret her, så ændres logoet på alle tre sider */
-
-/* Hele logoet: størrelsen gælder både "Sound" og "Swipe" */
+/* Logoet */
 .logo {
   font-size: 48px;
   margin: 10px 0;
 }
 
-/* "Sound" - står til venstre */
+/* "Sound" */
 .logo-sound {
   color: #1ed760;
 }
 
-/* "Swipe" - står lige efter "Sound" på samme linje */
+/* "Swipe" */
 .logo-swipe {
   color: #ffffff;
 }
 
-/* Teksten under logoet på forsiden */
+/* Teksten under logoet */
 .intro {
   font-size: 16px;
-  line-height: 1.5;   /* lidt luft mellem linjerne */
+  line-height: 1.5;
 }
 
 
-/* ---------- 4. Knapper ---------- */
-
-/* Alle knapper er grønne, med mindre en anden regel siger noget andet */
+/* Knapper */
 button {
   background-color: var(--groen);
   color: black;
@@ -90,13 +67,11 @@ button {
   border-radius: 8px;
   padding: 10px 22px;
   font-size: 15px;
-  cursor: pointer;   /* musen bliver til en hånd */
+  cursor: pointer;
 }
 
 
-/* ---------- 5. Links i toppen ---------- */
-
-/* "← Forside", "Log ud" og "Swipe sange" står som almindelige links øverst */
+/* Links i toppen */
 .hjoerne-knap {
   background: none;
   border: none;

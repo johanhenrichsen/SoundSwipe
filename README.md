@@ -14,10 +14,12 @@ html/                     Siderne (det man ser)
   social.html             Den sociale side: se matches og folk.
 
 css/                      Udseendet
-  faelles.css             Farver, skrift, knapper og hjørneknapper, som alle sider bruger.
+  faelles.css             Farver, skrift, logo, knapper og links i toppen, som alle sider bruger.
   forside.css             Kun forsiden.
   swipe.css               Kun swipe-siden.
   social.css              Kun den sociale side.
+
+billeder/                 Billederne til galleriet på forsiden.
 
 js/                       Det, der sker i browseren. Én mappe pr. side + det, der deles.
   faelles/                Bruges af flere sider

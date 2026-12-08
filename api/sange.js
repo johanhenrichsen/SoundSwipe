@@ -1,46 +1,27 @@
-// =============================================================
-// api/sange.js
-// Kører på Vercels server - IKKE i browseren.
-// Henter sange fra Spotify, uden at brugeren skal logge ind.
-//
-// Sådan virker det ("Client Credentials"):
-//   Appen logger selv ind hos Spotify med sin client secret.
-//   Secret'en ligger hemmeligt på Vercel i miljøvariablen SPOTIFY_CLIENT_SECRET,
-//   så den aldrig kommer ud til browseren.
-//
-// Brug fra siden:  /api/sange?q=genre:pop&offset=0
-// Svar (JSON):     { sange: [ { id, uri, navn, kunstner, billede }, ... ] }
-//
-// "export" og "Response" er Vercels måde at lave en server-funktion på.
-// =============================================================
+// Henter sange fra Spotify uden login. Kører på Vercel, ikke i browseren.
+// Brug: /api/sange?q=artist:Queen&offset=0
 
 
-// ---------- Indstillinger ----------
-
-// process.env er serverens hemmelige indstillinger på Vercel.
-// .trim() fjerner usynlige mellemrum, der kan komme med, når man kopierer.
 let CLIENT_ID = "851074342da743c78e66289c1f5ab9f4";
 if (process.env.SPOTIFY_CLIENT_ID != undefined) {
     CLIENT_ID = process.env.SPOTIFY_CLIENT_ID.trim();
 }
 
+// Client secret ligger kun på Vercel
 let CLIENT_SECRET = "";
 if (process.env.SPOTIFY_CLIENT_SECRET != undefined) {
     CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET.trim();
 }
 
-// Adresser der må kalde API'et fra en anden side (Live Server, når I udvikler lokalt).
+// Live Server må kalde API'et
 let TILLADTE_ADRESSER = ["http://127.0.0.1:5500"];
 
-// App-tokenet gemmes, så vi ikke skal hente et nyt ved hvert kald (det holder en time).
+// Tokenet gemmes, så vi ikke henter et nyt hver gang
 let appToken = null;
 let tokenUdloeb = 0;
 
-
-// ---------- Log ind hos Spotify som app ----------
-
+// Logger ind hos Spotify som app
 async function hentAppToken() {
-    // Har vi allerede et token, der virker mindst ét minut endnu? Så genbrug det.
     if (appToken != null && Date.now() < tokenUdloeb - 60000) {
         return appToken;
     }
@@ -66,10 +47,7 @@ async function hentAppToken() {
     return appToken;
 }
 
-
-// ---------- Gør Spotifys store sang-objekt småt ----------
-
-// Vi beholder kun det, siden bruger.
+// Beholder kun det, siden bruger
 function formSang(sang) {
     let kunstnere = sang.artists.map(kunstner => kunstner.name);
 
@@ -87,18 +65,13 @@ function formSang(sang) {
     };
 }
 
-
-// ---------- Selve API'et ----------
-
-// Vercel kører denne funktion, hver gang nogen åbner /api/sange.
+// Kører, når nogen åbner /api/sange
 export async function GET(request) {
     let url = new URL(request.url);
     let afsender = request.headers.get("origin");
 
     let headers = {
-        // Vercel husker svaret i et døgn (86400 sekunder), så samme søgning ikke rammer Spotify igen.
-        // stale-while-revalidate: Vercel må vise et gammelt svar i op til en uge, mens det henter et nyt.
-        // Det sparer mange kald, fordi siden altid henter de samme kunstnere.
+        // Vercel husker svaret i et døgn
         "Cache-Control": "s-maxage=86400, stale-while-revalidate=604800",
         "Vary": "Origin"
     };
@@ -110,15 +83,13 @@ export async function GET(request) {
         return Response.json({ fejl: "SPOTIFY_CLIENT_SECRET mangler på Vercel" }, { status: 500, headers: headers });
     }
 
-    // Hvad der søges efter. Uden søgning bruger vi "genre:pop".
     let soegning = url.searchParams.get("q");
     if (soegning == null) {
         soegning = "genre:pop";
     }
     soegning = soegning.slice(0, 100);
 
-    // Spotify giver max 10 resultater pr. søgning. offset bruges til at hente "næste side".
-    // Spotify tillader offset fra 0 til 990.
+    // offset skal være mellem 0 og 990
     let offset = Number(url.searchParams.get("offset"));
     if (Number.isNaN(offset) || offset < 0) {
         offset = 0;
@@ -138,11 +109,10 @@ export async function GET(request) {
         });
 
         if (svar.ok == false) {
-            // Fejl må ikke huskes af Vercel, ellers bliver fejlen ved med at blive vist.
+            // Fejl skal ikke huskes
             headers["Cache-Control"] = "no-store";
 
-            // 429 betyder, at Spotify synes, vi har spurgt for mange gange.
-            // Spotify fortæller i "Retry-After", hvor mange sekunder vi skal vente.
+            // 429 = for mange kald til Spotify
             if (svar.status == 429) {
                 let vent = svar.headers.get("retry-after");
                 return Response.json({ fejl: "Spotify har for mange kald lige nu. Prøv igen om " + vent + " sekunder." }, { status: 429, headers: headers });

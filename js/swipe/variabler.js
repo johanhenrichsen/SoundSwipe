@@ -1,24 +1,14 @@
-// =============================================================
-// js/swipe/variabler.js
-// Det, som alle swipe-filerne deler: brugerens valg, elementerne på siden
-// og små hjælpefunktioner til swipe-siden. Skal indlæses før de andre filer i js/swipe/.
-// Kræver: intet
-// Indlæses af html/swipe.html (se rækkefølgen dér).
-// =============================================================
+// Variabler og elementer, som swipe-filerne deler
 
 
-// ---------- Data ----------
+let valgteGenrer = [];      // fx ["pop", "rock"]
 
-let valgteGenrer = [];      // id'erne på de genrer, brugeren har valgt, fx ["pop", "rock"]
-
-let sange = [];             // sangene vi swiper på (array af sang-objekter)
+let sange = [];             // sangene man swiper på
 let nuvaerendeIndex = 0;    // hvilken sang vi er nået til
-let likedeSange = [];       // sange, der er swipet til højre på
-let superlikedeSange = [];  // sange, der er superliket. De kommer øverst i playlisten.
-let historik = [];          // hvad brugeren har swipet indtil nu, fx ["ja", "nej", "super"]. Bruges af "Fortryd".
+let likedeSange = [];
+let superlikedeSange = [];
+let historik = [];          // fx ["ja", "nej", "super"], bruges af Fortryd
 
-
-// ---------- Elementer på siden ----------
 
 let kortDiv = document.querySelector("#kort");
 let taeller = document.querySelector("#taeller");
@@ -36,9 +26,7 @@ let valgteGenrerTekst = document.querySelector("#valgte-genrer");
 let startKnap = document.querySelector("#start-knap");
 
 
-// ---------- Hjælpefunktioner ----------
-
-// Giver en kopi af et array uden det sidste element.
+// Giver en kopi af listen uden det sidste element
 function fjernSidste(liste) {
     let ny = [];
     for (let i = 0; i < liste.length - 1; i++) {
@@ -47,9 +35,7 @@ function fjernSidste(liste) {
     return ny;
 }
 
-
-// ---------- Vis eller skjul swipe-knapperne ----------
-
+// Viser eller skjuler swipe-knapperne
 function visSwipeKnapper(synlige) {
     let skjult = true;
     if (synlige) {

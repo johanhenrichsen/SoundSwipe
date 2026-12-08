@@ -11,48 +11,46 @@
     <link rel="stylesheet" href="../css/swipe.css">
 </head>
 <body>
-    <!-- html/swipe.html: vælg genrer, swipe sange og få en playlist -->
-    <!-- Knapper i hjørnerne -->
+    <!-- Links i toppen -->
     <a href="forside.html" id="tilbage-knap" class="hjoerne-knap">← Forside</a>
     <button type="button" id="logud-knap" class="hjoerne-knap" hidden>Log ud</button>
 
     <h1 class="logo"><span class="logo-sound">Sound</span><span class="logo-swipe">Swipe</span></h1>
 
-    <!-- Genrevalg: brugeren vælger genrer, før sangene hentes (se js/swipe/genrer.js) -->
+    <!-- Genrevalg -->
     <div id="genre-valg">
         <h2>Vælg genrer</h2>
-        <!-- Genre-knapperne laves af js/swipe/genrer.js ud fra listen genrer -->
         <div id="genre-knapper"></div>
         <p id="valgte-genrer">Ingen genrer valgt</p>
         <button id="start-knap">Start</button>
     </div>
 
-    <!-- Swipe-området: sangkortet fyldes af js/swipe/swipe.js -->
+    <!-- Sangkortet -->
     <div id="kort"></div>
 <button id="knap-nej" class="swipe-knap">✖</button>
 <button id="knap-super" class="swipe-knap">★</button>
 <button id="knap-ja" class="swipe-knap">♥</button>
     <p id="taeller"></p>
 
-    <!-- Fortryd sidste swipe, eller stop og se playlisten med det samme -->
+    <!-- Fortryd og Vis min playlist nu -->
     <div id="ekstra-knapper">
         <button id="knap-fortryd" class="ekstra-knap">↶ Fortryd</button>
         <button id="knap-vis-playlist" class="ekstra-knap">Vis min playlist nu</button>
     </div>
 
-    <!-- Vises når alle sange er swipet -->
+    <!-- Playlisten -->
     <div id="playlist"></div>
 
-    <!-- Anbefalede playlister, vises under brugerens playlist -->
+    <!-- Anbefalede playlister -->
     <div id="anbefalinger"></div>
 
-    <!-- Filer, som flere sider bruger -->
+    <!-- Fælles filer -->
     <script src="../js/faelles/indstillinger.js"></script>
     <script src="../js/faelles/hjaelp.js"></script>
     <script src="../js/faelles/login.js"></script>
     <script src="../js/data/fast-data.js"></script>
     <script src="../js/faelles/spotify.js"></script>
-    <!-- Swipe-sidens egne filer. swipe.js skal være sidst -->
+    <!-- swipe.js skal være sidst -->
     <script src="../js/swipe/variabler.js"></script>
     <script src="../js/swipe/genrer.js"></script>
     <script src="../js/swipe/playlist.js"></script>
